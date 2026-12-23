@@ -1,0 +1,14 @@
+# Deny by default: only the E1 runtime and its pinned requirements are sent.
+**
+!Dockerfile
+!.dockerignore
+!requirements.txt
+!app/
+!app/main.py
+!app/config.py
+!app/contracts.py
+!app/static/
+!app/static/index.html
+!app/static/styles.css
+!schemas/
+!schemas/contract.json

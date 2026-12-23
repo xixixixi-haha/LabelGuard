@@ -1,0 +1,229 @@
+[
+  {
+    "synthetic": true,
+    "definition": "Profile",
+    "data": {
+      "profile_id": "demo_1",
+      "nickname": "虚构演示成员",
+      "is_demo": true,
+      "allergen_focus": [],
+      "ingredient_focus": [
+        "花生"
+      ],
+      "nutrition_focus": [
+        "sodium"
+      ]
+    }
+  },
+  {
+    "synthetic": true,
+    "definition": "AnalyzeRequest",
+    "data": {
+      "request_id": "req_1",
+      "task": "analyze",
+      "mode": "personal",
+      "labels": [
+        {
+          "product_id": "product_a",
+          "revision": 1,
+          "name": "合成契约样例（非真实商品）",
+          "sections": {
+            "ingredients": "readable",
+            "declarations": "missing",
+            "nutrition": "partial"
+          },
+          "sources": [
+            {
+              "source_id": "img_1",
+              "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ],
+          "fields": [
+            {
+              "field_id": "f_1",
+              "origin": "image",
+              "original_text": null,
+              "observation": {
+                "source_ids": [
+                  "img_1"
+                ],
+                "declaration_kind": null,
+                "nutrient": null,
+                "amount": null,
+                "unit": null,
+                "basis": null,
+                "serving_amount": null,
+                "serving_unit": null,
+                "nrv_percent": null,
+                "section": "ingredients",
+                "name": "花生",
+                "text": "花生"
+              }
+            },
+            {
+              "field_id": "f_2",
+              "origin": "image",
+              "original_text": null,
+              "observation": {
+                "source_ids": [
+                  "img_1"
+                ],
+                "declaration_kind": null,
+                "nutrient": "sodium",
+                "amount": 120,
+                "unit": "mg",
+                "basis": "per_100g",
+                "serving_amount": null,
+                "serving_unit": null,
+                "nrv_percent": null,
+                "section": "nutrition",
+                "name": "钠",
+                "text": "钠 120 mg / 100 g"
+              }
+            }
+          ],
+          "issues": [
+            {
+              "section": "nutrition",
+              "code": "missing",
+              "message": "合成样例仅包含钠，其他字段未提供。",
+              "source_ids": [
+                "img_1"
+              ]
+            }
+          ]
+        }
+      ],
+      "profiles": [
+        {
+          "profile_id": "demo_1",
+          "allergen_focus": [],
+          "ingredient_focus": [
+            "花生"
+          ],
+          "nutrition_focus": [
+            "sodium"
+          ]
+        }
+      ],
+      "question": null,
+      "messages": []
+    }
+  },
+  {
+    "synthetic": true,
+    "definition": "AnalysisResult",
+    "data": {
+      "request_id": "req_1",
+      "status": "partial",
+      "task": "analyze",
+      "mode": "personal",
+      "label_versions": [
+        {
+          "product_id": "product_a",
+          "revision": 1
+        }
+      ],
+      "product_reports": [
+        {
+          "product_id": "product_a",
+          "ingredient_notes": [
+            {
+              "field_id": "f_1",
+              "kind": "fact",
+              "text": "标签列出花生。",
+              "rule_ids": []
+            }
+          ],
+          "nutrition_values": [
+            {
+              "field_id": "f_2",
+              "nutrient": "sodium",
+              "value": 120,
+              "unit": "mg",
+              "basis": "per_100g",
+              "value_status": "available",
+              "reference_note": null,
+              "rule_ids": []
+            }
+          ]
+        }
+      ],
+      "profile_reports": [
+        {
+          "product_id": "product_a",
+          "profile_id": "demo_1",
+          "screening": [
+            {
+              "focus_type": "ingredient",
+              "focus_value": "花生",
+              "status": "detected",
+              "field_ids": [
+                "f_1"
+              ],
+              "rule_ids": [],
+              "explanation": "示例中的标签原词与自定义关注词完全匹配。"
+            }
+          ],
+          "nutrition_field_ids": [
+            "f_2"
+          ]
+        }
+      ],
+      "comparison": null,
+      "claims": [
+        {
+          "text": "当前示例标签检出关注成分花生。",
+          "evidence": [
+            {
+              "product_id": "product_a",
+              "field_ids": [
+                "f_1"
+              ],
+              "rule_ids": []
+            }
+          ]
+        }
+      ],
+      "clarifications": [],
+      "notice": "合成契约测试示例，不是实际商品分析；正式提示文案由03定义。",
+      "trace": [
+        {
+          "event_id": "evt_fixture",
+          "kind": "tool",
+          "name": "screen_profile",
+          "origin": "program",
+          "status": "ok",
+          "duration_ms": 0,
+          "model": null,
+          "usage": null,
+          "detail": "合成测试占位，不代表实际运行"
+        }
+      ]
+    }
+  },
+  {
+    "synthetic": true,
+    "definition": "VisionDraft",
+    "data": {
+      "name": null,
+      "sections": {
+        "ingredients": "partial",
+        "declarations": "missing",
+        "nutrition": "missing"
+      },
+      "ingredients": [
+        {
+          "name": "契约测试成分1",
+          "text": "契约测试成分1",
+          "source_ids": [
+            "img_1"
+          ]
+        }
+      ],
+      "declarations": [],
+      "nutrition": [],
+      "issues": []
+    }
+  }
+]
