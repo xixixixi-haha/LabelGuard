@@ -91,12 +91,15 @@ def test_no_real_evaluation(client):
 
 @pytest.mark.parametrize("method,path", [
     ("GET", "/api/v1/catalog"),
-    ("POST", "/api/v1/labels/parse"),
     ("POST", "/api/v1/analyze"),
 ])
 def test_unimplemented_business_never_succeeds(client, method, path):
     payload = assert_error(client.request(method, path), 503, "provider_unavailable")
     assert "尚未实现" in payload["message"]
+
+
+def test_parse_requires_form_input(client):
+    assert_error(client.post("/api/v1/labels/parse"), 422, "invalid_input")
 
 
 @pytest.mark.parametrize("path", [

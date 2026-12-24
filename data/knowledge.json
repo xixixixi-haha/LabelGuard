@@ -1,0 +1,1167 @@
+{
+  "knowledge_version": "v1.0",
+  "allergen_options": [
+    {
+      "id": "gluten_cereals",
+      "label": "含麸质谷物及其制品"
+    },
+    {
+      "id": "crustaceans",
+      "label": "甲壳类及其制品"
+    },
+    {
+      "id": "fish",
+      "label": "鱼类及其制品"
+    },
+    {
+      "id": "egg",
+      "label": "蛋及蛋制品"
+    },
+    {
+      "id": "peanut",
+      "label": "花生及其制品"
+    },
+    {
+      "id": "soy",
+      "label": "大豆及其制品"
+    },
+    {
+      "id": "milk",
+      "label": "乳及乳制品（含乳糖）"
+    },
+    {
+      "id": "tree_nuts",
+      "label": "坚果及果仁类制品"
+    }
+  ],
+  "nutrition_options": [
+    {
+      "id": "energy",
+      "label": "能量"
+    },
+    {
+      "id": "protein",
+      "label": "蛋白质"
+    },
+    {
+      "id": "fat",
+      "label": "脂肪"
+    },
+    {
+      "id": "saturated_fat",
+      "label": "饱和脂肪"
+    },
+    {
+      "id": "carbohydrate",
+      "label": "碳水化合物"
+    },
+    {
+      "id": "sugar",
+      "label": "糖"
+    },
+    {
+      "id": "sodium",
+      "label": "钠"
+    },
+    {
+      "id": "fiber",
+      "label": "膳食纤维"
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "A_GLUTEN",
+      "kind": "allergen_class",
+      "source_ids": [
+        "S_7718",
+        "S_CFIA",
+        "S_WHEAT",
+        "S_SOY",
+        "S_MILK",
+        "S_EGG"
+      ],
+      "locator": "03 §2.1；S_7718 §4.4.3.1 第1类；其余来源用于有限词表映射",
+      "conditions": [
+        "仅匹配独立配料项或正向声明中的明确词项。词表是项目映射，分类不用于临床判断。",
+        "花生不归入树坚果；虾蟹不扩展到贝类、软体动物；乳糖归类不推导乳蛋白过敏或乳糖不耐受。"
+      ],
+      "focus_id": "gluten_cereals",
+      "terms": [
+        "小麦",
+        "黑麦",
+        "大麦",
+        "燕麦",
+        "斯佩耳特小麦",
+        "小黑麦",
+        "麸质",
+        "小麦粉",
+        "全麦粉",
+        "黑麦粉",
+        "大麦粉",
+        "燕麦片"
+      ]
+    },
+    {
+      "rule_id": "A_CRUSTACEANS",
+      "kind": "allergen_class",
+      "source_ids": [
+        "S_7718",
+        "S_CFIA",
+        "S_WHEAT",
+        "S_SOY",
+        "S_MILK",
+        "S_EGG"
+      ],
+      "locator": "03 §2.1；S_7718 §4.4.3.1 第2类；其余来源用于有限词表映射",
+      "conditions": [
+        "仅匹配独立配料项或正向声明中的明确词项。词表是项目映射，分类不用于临床判断。",
+        "花生不归入树坚果；虾蟹不扩展到贝类、软体动物；乳糖归类不推导乳蛋白过敏或乳糖不耐受。"
+      ],
+      "focus_id": "crustaceans",
+      "terms": [
+        "甲壳类",
+        "虾",
+        "龙虾",
+        "蟹",
+        "螃蟹",
+        "虾粉",
+        "虾仁",
+        "蟹肉"
+      ]
+    },
+    {
+      "rule_id": "A_FISH",
+      "kind": "allergen_class",
+      "source_ids": [
+        "S_7718",
+        "S_CFIA",
+        "S_WHEAT",
+        "S_SOY",
+        "S_MILK",
+        "S_EGG"
+      ],
+      "locator": "03 §2.1；S_7718 §4.4.3.1 第3类；其余来源用于有限词表映射",
+      "conditions": [
+        "仅匹配独立配料项或正向声明中的明确词项。词表是项目映射，分类不用于临床判断。",
+        "花生不归入树坚果；虾蟹不扩展到贝类、软体动物；乳糖归类不推导乳蛋白过敏或乳糖不耐受。"
+      ],
+      "focus_id": "fish",
+      "terms": [
+        "鱼",
+        "鱼类",
+        "鱼肉",
+        "鱼粉",
+        "鳕鱼",
+        "金枪鱼",
+        "鲑鱼",
+        "三文鱼",
+        "沙丁鱼"
+      ]
+    },
+    {
+      "rule_id": "A_EGG",
+      "kind": "allergen_class",
+      "source_ids": [
+        "S_7718",
+        "S_CFIA",
+        "S_WHEAT",
+        "S_SOY",
+        "S_MILK",
+        "S_EGG"
+      ],
+      "locator": "03 §2.1；S_7718 §4.4.3.1 第4类；其余来源用于有限词表映射",
+      "conditions": [
+        "仅匹配独立配料项或正向声明中的明确词项。词表是项目映射，分类不用于临床判断。",
+        "花生不归入树坚果；虾蟹不扩展到贝类、软体动物；乳糖归类不推导乳蛋白过敏或乳糖不耐受。"
+      ],
+      "focus_id": "egg",
+      "terms": [
+        "蛋",
+        "蛋类",
+        "鸡蛋",
+        "鸭蛋",
+        "蛋清",
+        "蛋黄",
+        "全蛋液",
+        "蛋粉",
+        "鸡蛋粉"
+      ]
+    },
+    {
+      "rule_id": "A_PEANUT",
+      "kind": "allergen_class",
+      "source_ids": [
+        "S_7718",
+        "S_CFIA",
+        "S_WHEAT",
+        "S_SOY",
+        "S_MILK",
+        "S_EGG"
+      ],
+      "locator": "03 §2.1；S_7718 §4.4.3.1 第5类；其余来源用于有限词表映射",
+      "conditions": [
+        "仅匹配独立配料项或正向声明中的明确词项。词表是项目映射，分类不用于临床判断。",
+        "花生不归入树坚果；虾蟹不扩展到贝类、软体动物；乳糖归类不推导乳蛋白过敏或乳糖不耐受。"
+      ],
+      "focus_id": "peanut",
+      "terms": [
+        "花生",
+        "花生仁",
+        "花生粉",
+        "花生酱"
+      ]
+    },
+    {
+      "rule_id": "A_SOY",
+      "kind": "allergen_class",
+      "source_ids": [
+        "S_7718",
+        "S_CFIA",
+        "S_WHEAT",
+        "S_SOY",
+        "S_MILK",
+        "S_EGG"
+      ],
+      "locator": "03 §2.1；S_7718 §4.4.3.1 第6类；其余来源用于有限词表映射",
+      "conditions": [
+        "仅匹配独立配料项或正向声明中的明确词项。词表是项目映射，分类不用于临床判断。",
+        "花生不归入树坚果；虾蟹不扩展到贝类、软体动物；乳糖归类不推导乳蛋白过敏或乳糖不耐受。"
+      ],
+      "focus_id": "soy",
+      "terms": [
+        "大豆",
+        "黄豆",
+        "大豆粉",
+        "豆浆",
+        "大豆蛋白",
+        "豆腐",
+        "大豆分离蛋白"
+      ]
+    },
+    {
+      "rule_id": "A_MILK",
+      "kind": "allergen_class",
+      "source_ids": [
+        "S_7718",
+        "S_CFIA",
+        "S_WHEAT",
+        "S_SOY",
+        "S_MILK",
+        "S_EGG"
+      ],
+      "locator": "03 §2.1；S_7718 §4.4.3.1 第7类；其余来源用于有限词表映射",
+      "conditions": [
+        "仅匹配独立配料项或正向声明中的明确词项。词表是项目映射，分类不用于临床判断。",
+        "花生不归入树坚果；虾蟹不扩展到贝类、软体动物；乳糖归类不推导乳蛋白过敏或乳糖不耐受。"
+      ],
+      "focus_id": "milk",
+      "terms": [
+        "乳",
+        "乳制品",
+        "牛乳",
+        "牛奶",
+        "羊乳",
+        "羊奶",
+        "奶粉",
+        "全脂奶粉",
+        "脱脂奶粉",
+        "乳粉",
+        "乳糖",
+        "奶酪",
+        "黄油",
+        "稀奶油"
+      ]
+    },
+    {
+      "rule_id": "A_TREE_NUTS",
+      "kind": "allergen_class",
+      "source_ids": [
+        "S_7718",
+        "S_CFIA",
+        "S_WHEAT",
+        "S_SOY",
+        "S_MILK",
+        "S_EGG"
+      ],
+      "locator": "03 §2.1；S_7718 §4.4.3.1 第8类；其余来源用于有限词表映射",
+      "conditions": [
+        "仅匹配独立配料项或正向声明中的明确词项。词表是项目映射，分类不用于临床判断。",
+        "花生不归入树坚果；虾蟹不扩展到贝类、软体动物；乳糖归类不推导乳蛋白过敏或乳糖不耐受。"
+      ],
+      "focus_id": "tree_nuts",
+      "terms": [
+        "坚果",
+        "榛子",
+        "核桃",
+        "腰果",
+        "扁桃仁",
+        "巴旦木",
+        "开心果",
+        "碧根果",
+        "夏威夷果"
+      ]
+    },
+    {
+      "rule_id": "KB_MILK_CASEIN",
+      "kind": "alias",
+      "source_ids": [
+        "S_MILK"
+      ],
+      "locator": "03 §2.2",
+      "conditions": [
+        "仅匹配独立配料项或正向声明中的明确词项。来源关联不能用于推断个人反应。"
+      ],
+      "focus_id": "milk",
+      "terms": [
+        "酪蛋白",
+        "casein",
+        "水解酪蛋白",
+        "hydrolyzed casein"
+      ],
+      "explanation": "属于由乳来源的蛋白相关成分"
+    },
+    {
+      "rule_id": "KB_MILK_CASEINATE",
+      "kind": "alias",
+      "source_ids": [
+        "S_MILK",
+        "S_CASEIN"
+      ],
+      "locator": "03 §2.2",
+      "conditions": [
+        "仅匹配独立配料项或正向声明中的明确词项。来源关联不能用于推断个人反应。"
+      ],
+      "focus_id": "milk",
+      "terms": [
+        "酪蛋白酸钠",
+        "酪朊酸钠",
+        "sodium caseinate",
+        "酪蛋白酸钙",
+        "calcium caseinate"
+      ],
+      "explanation": "酪蛋白酸盐；钠盐的中文别名经国内官方复函确认"
+    },
+    {
+      "rule_id": "KB_MILK_WHEY",
+      "kind": "alias",
+      "source_ids": [
+        "S_MILK"
+      ],
+      "locator": "03 §2.2",
+      "conditions": [
+        "仅匹配独立配料项或正向声明中的明确词项。来源关联不能用于推断个人反应。"
+      ],
+      "focus_id": "milk",
+      "terms": [
+        "乳清",
+        "乳清粉",
+        "乳清蛋白",
+        "浓缩乳清蛋白",
+        "乳清蛋白浓缩物",
+        "whey",
+        "whey protein concentrate"
+      ],
+      "explanation": "乳清及其蛋白制品属于乳来源相关成分"
+    },
+    {
+      "rule_id": "KB_MILK_ALBUMIN",
+      "kind": "alias",
+      "source_ids": [
+        "S_MILK"
+      ],
+      "locator": "03 §2.2",
+      "conditions": [
+        "仅匹配独立配料项或正向声明中的明确词项。来源关联不能用于推断个人反应。"
+      ],
+      "focus_id": "milk",
+      "terms": [
+        "乳白蛋白",
+        "lactalbumin"
+      ],
+      "explanation": "明确的乳来源蛋白术语；不把普通“白蛋白”自动归入乳"
+    },
+    {
+      "rule_id": "KB_EGG_OVO",
+      "kind": "alias",
+      "source_ids": [
+        "S_EGG"
+      ],
+      "locator": "03 §2.2",
+      "conditions": [
+        "仅匹配独立配料项或正向声明中的明确词项。来源关联不能用于推断个人反应。"
+      ],
+      "focus_id": "egg",
+      "terms": [
+        "卵清蛋白",
+        "ovalbumin",
+        "卵黏蛋白",
+        "ovomucin",
+        "卵转铁蛋白",
+        "ovotransferrin"
+      ],
+      "explanation": "明确以蛋来源命名的蛋白术语"
+    },
+    {
+      "rule_id": "KB_EGG_ALBUMEN",
+      "kind": "alias",
+      "source_ids": [
+        "S_EGG"
+      ],
+      "locator": "03 §2.2",
+      "conditions": [
+        "仅匹配独立配料项或正向声明中的明确词项。来源关联不能用于推断个人反应。"
+      ],
+      "focus_id": "egg",
+      "terms": [
+        "egg white",
+        "albumen"
+      ],
+      "explanation": "与蛋清相关的词项；不自动映射含义宽泛的 albumin"
+    },
+    {
+      "rule_id": "KB_SOY_PROTEIN",
+      "kind": "alias",
+      "source_ids": [
+        "S_SOY"
+      ],
+      "locator": "03 §2.2",
+      "conditions": [
+        "仅匹配独立配料项或正向声明中的明确词项。来源关联不能用于推断个人反应。"
+      ],
+      "focus_id": "soy",
+      "terms": [
+        "大豆分离蛋白",
+        "分离大豆蛋白",
+        "soy protein isolate",
+        "soy protein",
+        "水解大豆蛋白",
+        "hydrolyzed soy protein"
+      ],
+      "explanation": "明确的大豆蛋白及明确大豆来源的水解物"
+    },
+    {
+      "rule_id": "KB_SOY_CURD",
+      "kind": "alias",
+      "source_ids": [
+        "S_SOY"
+      ],
+      "locator": "03 §2.2",
+      "conditions": [
+        "仅匹配独立配料项或正向声明中的明确词项。来源关联不能用于推断个人反应。"
+      ],
+      "focus_id": "soy",
+      "terms": [
+        "豆腐",
+        "tofu",
+        "soybean curd"
+      ],
+      "explanation": "明确的大豆制品"
+    },
+    {
+      "rule_id": "KB_WHEAT_FLOUR",
+      "kind": "alias",
+      "source_ids": [
+        "S_WHEAT"
+      ],
+      "locator": "03 §2.2",
+      "conditions": [
+        "仅匹配独立配料项或正向声明中的明确词项。来源关联不能用于推断个人反应。"
+      ],
+      "focus_id": "gluten_cereals",
+      "terms": [
+        "高筋小麦粉",
+        "低筋小麦粉",
+        "中筋小麦粉",
+        "wheat flour",
+        "graham flour",
+        "全麦面粉",
+        "whole wheat flour"
+      ],
+      "explanation": "明确由小麦制得的粉类术语"
+    },
+    {
+      "rule_id": "KB_SOY_LECITHIN",
+      "kind": "alias",
+      "source_ids": [
+        "S_SOY"
+      ],
+      "locator": "03 §2.3",
+      "conditions": [
+        "仅匹配独立配料项或正向声明中的明确词项。来源关联不能用于推断个人反应。"
+      ],
+      "focus_id": "soy",
+      "terms": [
+        "大豆磷脂",
+        "大豆卵磷脂",
+        "soy lecithin"
+      ],
+      "explanation": "明确标出大豆来源的磷脂或卵磷脂。"
+    },
+    {
+      "rule_id": "N_NRV_ENERGY",
+      "kind": "nrv",
+      "source_ids": [
+        "S_28050"
+      ],
+      "locator": "附录 A 表 A.1；03 §4.1",
+      "conditions": [
+        "NRV 计算：使用原始或明确归一后的同一计量基准下有效含量 ÷ 对应参考值 × 100%，明确每100 g / 每100 mL / 每份口径，展示修约至整数百分比，计算保留未修约数值。原标签 nrv_percent 如清楚可作为标签事实单独呈现；不能用它反推未标示含量。糖无 2011 版 NRV；糖未列出时显示“标签未提供糖数值”，不显示 0 或计算糖 NRV%。当标签值与按明确口径计算的 NRV% 差异无法由修约解释时，保留原文并提示核对，不静默覆盖。",
+        "参考值用于标签解读，不能用作个体目标或食用量建议。"
+      ],
+      "nutrient": "energy",
+      "unit": "kJ",
+      "value": 8400,
+      "reference_kind": "reference"
+    },
+    {
+      "rule_id": "N_NRV_PROTEIN",
+      "kind": "nrv",
+      "source_ids": [
+        "S_28050"
+      ],
+      "locator": "附录 A 表 A.1；03 §4.1",
+      "conditions": [
+        "NRV 计算：使用原始或明确归一后的同一计量基准下有效含量 ÷ 对应参考值 × 100%，明确每100 g / 每100 mL / 每份口径，展示修约至整数百分比，计算保留未修约数值。原标签 nrv_percent 如清楚可作为标签事实单独呈现；不能用它反推未标示含量。糖无 2011 版 NRV；糖未列出时显示“标签未提供糖数值”，不显示 0 或计算糖 NRV%。当标签值与按明确口径计算的 NRV% 差异无法由修约解释时，保留原文并提示核对，不静默覆盖。",
+        "参考值用于标签解读，不能用作个体目标或食用量建议。"
+      ],
+      "nutrient": "protein",
+      "unit": "g",
+      "value": 60,
+      "reference_kind": "reference"
+    },
+    {
+      "rule_id": "N_NRV_FAT",
+      "kind": "nrv",
+      "source_ids": [
+        "S_28050"
+      ],
+      "locator": "附录 A 表 A.1；03 §4.1",
+      "conditions": [
+        "NRV 计算：使用原始或明确归一后的同一计量基准下有效含量 ÷ 对应参考值 × 100%，明确每100 g / 每100 mL / 每份口径，展示修约至整数百分比，计算保留未修约数值。原标签 nrv_percent 如清楚可作为标签事实单独呈现；不能用它反推未标示含量。糖无 2011 版 NRV；糖未列出时显示“标签未提供糖数值”，不显示 0 或计算糖 NRV%。当标签值与按明确口径计算的 NRV% 差异无法由修约解释时，保留原文并提示核对，不静默覆盖。",
+        "参考值用于标签解读，不能用作个体目标或食用量建议。"
+      ],
+      "nutrient": "fat",
+      "unit": "g",
+      "value": 60,
+      "reference_kind": "upper_bound"
+    },
+    {
+      "rule_id": "N_NRV_SAT_FAT",
+      "kind": "nrv",
+      "source_ids": [
+        "S_28050"
+      ],
+      "locator": "附录 A 表 A.1；03 §4.1",
+      "conditions": [
+        "NRV 计算：使用原始或明确归一后的同一计量基准下有效含量 ÷ 对应参考值 × 100%，明确每100 g / 每100 mL / 每份口径，展示修约至整数百分比，计算保留未修约数值。原标签 nrv_percent 如清楚可作为标签事实单独呈现；不能用它反推未标示含量。糖无 2011 版 NRV；糖未列出时显示“标签未提供糖数值”，不显示 0 或计算糖 NRV%。当标签值与按明确口径计算的 NRV% 差异无法由修约解释时，保留原文并提示核对，不静默覆盖。",
+        "参考值用于标签解读，不能用作个体目标或食用量建议。"
+      ],
+      "nutrient": "saturated_fat",
+      "unit": "g",
+      "value": 20,
+      "reference_kind": "upper_bound"
+    },
+    {
+      "rule_id": "N_NRV_CARB",
+      "kind": "nrv",
+      "source_ids": [
+        "S_28050"
+      ],
+      "locator": "附录 A 表 A.1；03 §4.1",
+      "conditions": [
+        "NRV 计算：使用原始或明确归一后的同一计量基准下有效含量 ÷ 对应参考值 × 100%，明确每100 g / 每100 mL / 每份口径，展示修约至整数百分比，计算保留未修约数值。原标签 nrv_percent 如清楚可作为标签事实单独呈现；不能用它反推未标示含量。糖无 2011 版 NRV；糖未列出时显示“标签未提供糖数值”，不显示 0 或计算糖 NRV%。当标签值与按明确口径计算的 NRV% 差异无法由修约解释时，保留原文并提示核对，不静默覆盖。",
+        "参考值用于标签解读，不能用作个体目标或食用量建议。"
+      ],
+      "nutrient": "carbohydrate",
+      "unit": "g",
+      "value": 300,
+      "reference_kind": "reference"
+    },
+    {
+      "rule_id": "N_NRV_SUGAR_NONE",
+      "kind": "nrv",
+      "source_ids": [
+        "S_28050"
+      ],
+      "locator": "附录 A 表 A.1；03 §4.1",
+      "conditions": [
+        "NRV 计算：使用原始或明确归一后的同一计量基准下有效含量 ÷ 对应参考值 × 100%，明确每100 g / 每100 mL / 每份口径，展示修约至整数百分比，计算保留未修约数值。原标签 nrv_percent 如清楚可作为标签事实单独呈现；不能用它反推未标示含量。糖无 2011 版 NRV；糖未列出时显示“标签未提供糖数值”，不显示 0 或计算糖 NRV%。当标签值与按明确口径计算的 NRV% 差异无法由修约解释时，保留原文并提示核对，不静默覆盖。",
+        "参考值用于标签解读，不能用作个体目标或食用量建议。"
+      ],
+      "nutrient": "sugar",
+      "unit": "g",
+      "value": null,
+      "reference_kind": "not_defined"
+    },
+    {
+      "rule_id": "N_NRV_SODIUM",
+      "kind": "nrv",
+      "source_ids": [
+        "S_28050"
+      ],
+      "locator": "附录 A 表 A.1；03 §4.1",
+      "conditions": [
+        "NRV 计算：使用原始或明确归一后的同一计量基准下有效含量 ÷ 对应参考值 × 100%，明确每100 g / 每100 mL / 每份口径，展示修约至整数百分比，计算保留未修约数值。原标签 nrv_percent 如清楚可作为标签事实单独呈现；不能用它反推未标示含量。糖无 2011 版 NRV；糖未列出时显示“标签未提供糖数值”，不显示 0 或计算糖 NRV%。当标签值与按明确口径计算的 NRV% 差异无法由修约解释时，保留原文并提示核对，不静默覆盖。",
+        "参考值用于标签解读，不能用作个体目标或食用量建议。"
+      ],
+      "nutrient": "sodium",
+      "unit": "mg",
+      "value": 2000,
+      "reference_kind": "reference"
+    },
+    {
+      "rule_id": "N_NRV_FIBER",
+      "kind": "nrv",
+      "source_ids": [
+        "S_28050"
+      ],
+      "locator": "附录 A 表 A.1；03 §4.1",
+      "conditions": [
+        "NRV 计算：使用原始或明确归一后的同一计量基准下有效含量 ÷ 对应参考值 × 100%，明确每100 g / 每100 mL / 每份口径，展示修约至整数百分比，计算保留未修约数值。原标签 nrv_percent 如清楚可作为标签事实单独呈现；不能用它反推未标示含量。糖无 2011 版 NRV；糖未列出时显示“标签未提供糖数值”，不显示 0 或计算糖 NRV%。当标签值与按明确口径计算的 NRV% 差异无法由修约解释时，保留原文并提示核对，不静默覆盖。",
+        "参考值用于标签解读，不能用作个体目标或食用量建议。"
+      ],
+      "nutrient": "fiber",
+      "unit": "g",
+      "value": 25,
+      "reference_kind": "reference"
+    },
+    {
+      "rule_id": "N_SUGAR_FREE",
+      "kind": "threshold",
+      "source_ids": [
+        "S_28050"
+      ],
+      "locator": "附录 C 表 C.1",
+      "conditions": [
+        "首版只有普通预包装食品标签辅助解读能力，不作监管合规审计、实验室检测或药物相互作用判断。对保健食品、特殊膳食食品、婴幼儿配方食品、非普通食品标签、明显采用境外标准或其他版本的标签，保留可辨识事实，提示参考规则不一定适用，不做国标含量声称条件判定。对于无法确定标准版本的普通食品，只显示明确标注为“GB 28050—2011参考口径”的数值参考，不评价其实际标签是否合规。新版实施前后须重新核实适用版本与过渡规则再发布。",
+        "仅按明确基准和可靠的未修约数值比较，包含边界。仅供标签数值参考。",
+        "同项多条参考条件成立可展示最严格的一项并保留适用规则 ID。未达到不推断高糖或高钠，无糖含量条件不证明实测零糖。"
+      ],
+      "nutrient": "sugar",
+      "label": "无/不含糖",
+      "limits": [
+        {
+          "basis": "per_100g",
+          "operator": "lte",
+          "value": "0.5",
+          "unit": "g",
+          "nrv_percent": null
+        },
+        {
+          "basis": "per_100ml",
+          "operator": "lte",
+          "value": "0.5",
+          "unit": "g",
+          "nrv_percent": null
+        }
+      ]
+    },
+    {
+      "rule_id": "N_SUGAR_LOW",
+      "kind": "threshold",
+      "source_ids": [
+        "S_28050"
+      ],
+      "locator": "附录 C 表 C.1",
+      "conditions": [
+        "首版只有普通预包装食品标签辅助解读能力，不作监管合规审计、实验室检测或药物相互作用判断。对保健食品、特殊膳食食品、婴幼儿配方食品、非普通食品标签、明显采用境外标准或其他版本的标签，保留可辨识事实，提示参考规则不一定适用，不做国标含量声称条件判定。对于无法确定标准版本的普通食品，只显示明确标注为“GB 28050—2011参考口径”的数值参考，不评价其实际标签是否合规。新版实施前后须重新核实适用版本与过渡规则再发布。",
+        "仅按明确基准和可靠的未修约数值比较，包含边界。仅供标签数值参考。",
+        "同项多条参考条件成立可展示最严格的一项并保留适用规则 ID。未达到不推断高糖或高钠，无糖含量条件不证明实测零糖。"
+      ],
+      "nutrient": "sugar",
+      "label": "低糖",
+      "limits": [
+        {
+          "basis": "per_100g",
+          "operator": "lte",
+          "value": "5",
+          "unit": "g",
+          "nrv_percent": null
+        },
+        {
+          "basis": "per_100ml",
+          "operator": "lte",
+          "value": "5",
+          "unit": "g",
+          "nrv_percent": null
+        }
+      ]
+    },
+    {
+      "rule_id": "N_SODIUM_FREE",
+      "kind": "threshold",
+      "source_ids": [
+        "S_28050"
+      ],
+      "locator": "附录 C 表 C.1",
+      "conditions": [
+        "首版只有普通预包装食品标签辅助解读能力，不作监管合规审计、实验室检测或药物相互作用判断。对保健食品、特殊膳食食品、婴幼儿配方食品、非普通食品标签、明显采用境外标准或其他版本的标签，保留可辨识事实，提示参考规则不一定适用，不做国标含量声称条件判定。对于无法确定标准版本的普通食品，只显示明确标注为“GB 28050—2011参考口径”的数值参考，不评价其实际标签是否合规。新版实施前后须重新核实适用版本与过渡规则再发布。",
+        "仅按明确基准和可靠的未修约数值比较，包含边界。仅供标签数值参考。",
+        "同项多条参考条件成立可展示最严格的一项并保留适用规则 ID。未达到不推断高糖或高钠，无糖含量条件不证明实测零糖。"
+      ],
+      "nutrient": "sodium",
+      "label": "无/不含钠",
+      "limits": [
+        {
+          "basis": "per_100g",
+          "operator": "lte",
+          "value": "5",
+          "unit": "mg",
+          "nrv_percent": null
+        },
+        {
+          "basis": "per_100ml",
+          "operator": "lte",
+          "value": "5",
+          "unit": "mg",
+          "nrv_percent": null
+        }
+      ]
+    },
+    {
+      "rule_id": "N_SODIUM_VERY_LOW",
+      "kind": "threshold",
+      "source_ids": [
+        "S_28050"
+      ],
+      "locator": "附录 C 表 C.1",
+      "conditions": [
+        "首版只有普通预包装食品标签辅助解读能力，不作监管合规审计、实验室检测或药物相互作用判断。对保健食品、特殊膳食食品、婴幼儿配方食品、非普通食品标签、明显采用境外标准或其他版本的标签，保留可辨识事实，提示参考规则不一定适用，不做国标含量声称条件判定。对于无法确定标准版本的普通食品，只显示明确标注为“GB 28050—2011参考口径”的数值参考，不评价其实际标签是否合规。新版实施前后须重新核实适用版本与过渡规则再发布。",
+        "仅按明确基准和可靠的未修约数值比较，包含边界。仅供标签数值参考。",
+        "同项多条参考条件成立可展示最严格的一项并保留适用规则 ID。未达到不推断高糖或高钠，无糖含量条件不证明实测零糖。"
+      ],
+      "nutrient": "sodium",
+      "label": "极低钠",
+      "limits": [
+        {
+          "basis": "per_100g",
+          "operator": "lte",
+          "value": "40",
+          "unit": "mg",
+          "nrv_percent": null
+        },
+        {
+          "basis": "per_100ml",
+          "operator": "lte",
+          "value": "40",
+          "unit": "mg",
+          "nrv_percent": null
+        }
+      ]
+    },
+    {
+      "rule_id": "N_SODIUM_LOW",
+      "kind": "threshold",
+      "source_ids": [
+        "S_28050"
+      ],
+      "locator": "附录 C 表 C.1",
+      "conditions": [
+        "首版只有普通预包装食品标签辅助解读能力，不作监管合规审计、实验室检测或药物相互作用判断。对保健食品、特殊膳食食品、婴幼儿配方食品、非普通食品标签、明显采用境外标准或其他版本的标签，保留可辨识事实，提示参考规则不一定适用，不做国标含量声称条件判定。对于无法确定标准版本的普通食品，只显示明确标注为“GB 28050—2011参考口径”的数值参考，不评价其实际标签是否合规。新版实施前后须重新核实适用版本与过渡规则再发布。",
+        "仅按明确基准和可靠的未修约数值比较，包含边界。仅供标签数值参考。",
+        "同项多条参考条件成立可展示最严格的一项并保留适用规则 ID。未达到不推断高糖或高钠，无糖含量条件不证明实测零糖。"
+      ],
+      "nutrient": "sodium",
+      "label": "低钠",
+      "limits": [
+        {
+          "basis": "per_100g",
+          "operator": "lte",
+          "value": "120",
+          "unit": "mg",
+          "nrv_percent": null
+        },
+        {
+          "basis": "per_100ml",
+          "operator": "lte",
+          "value": "120",
+          "unit": "mg",
+          "nrv_percent": null
+        }
+      ]
+    },
+    {
+      "rule_id": "N_FAT_FREE",
+      "kind": "threshold",
+      "source_ids": [
+        "S_28050"
+      ],
+      "locator": "附录 C 表 C.1",
+      "conditions": [
+        "首版只有普通预包装食品标签辅助解读能力，不作监管合规审计、实验室检测或药物相互作用判断。对保健食品、特殊膳食食品、婴幼儿配方食品、非普通食品标签、明显采用境外标准或其他版本的标签，保留可辨识事实，提示参考规则不一定适用，不做国标含量声称条件判定。对于无法确定标准版本的普通食品，只显示明确标注为“GB 28050—2011参考口径”的数值参考，不评价其实际标签是否合规。新版实施前后须重新核实适用版本与过渡规则再发布。",
+        "仅按明确基准和可靠的未修约数值比较，包含边界。仅供标签数值参考。",
+        "同项多条参考条件成立可展示最严格的一项并保留适用规则 ID。未达到不推断高糖或高钠，无糖含量条件不证明实测零糖。"
+      ],
+      "nutrient": "fat",
+      "label": "无/不含脂肪",
+      "limits": [
+        {
+          "basis": "per_100g",
+          "operator": "lte",
+          "value": "0.5",
+          "unit": "g",
+          "nrv_percent": null
+        },
+        {
+          "basis": "per_100ml",
+          "operator": "lte",
+          "value": "0.5",
+          "unit": "g",
+          "nrv_percent": null
+        }
+      ]
+    },
+    {
+      "rule_id": "N_FAT_LOW",
+      "kind": "threshold",
+      "source_ids": [
+        "S_28050"
+      ],
+      "locator": "附录 C 表 C.1",
+      "conditions": [
+        "首版只有普通预包装食品标签辅助解读能力，不作监管合规审计、实验室检测或药物相互作用判断。对保健食品、特殊膳食食品、婴幼儿配方食品、非普通食品标签、明显采用境外标准或其他版本的标签，保留可辨识事实，提示参考规则不一定适用，不做国标含量声称条件判定。对于无法确定标准版本的普通食品，只显示明确标注为“GB 28050—2011参考口径”的数值参考，不评价其实际标签是否合规。新版实施前后须重新核实适用版本与过渡规则再发布。",
+        "仅按明确基准和可靠的未修约数值比较，包含边界。仅供标签数值参考。",
+        "同项多条参考条件成立可展示最严格的一项并保留适用规则 ID。未达到不推断高糖或高钠，无糖含量条件不证明实测零糖。"
+      ],
+      "nutrient": "fat",
+      "label": "低脂肪",
+      "limits": [
+        {
+          "basis": "per_100g",
+          "operator": "lte",
+          "value": "3",
+          "unit": "g",
+          "nrv_percent": null
+        },
+        {
+          "basis": "per_100ml",
+          "operator": "lte",
+          "value": "1.5",
+          "unit": "g",
+          "nrv_percent": null
+        }
+      ]
+    },
+    {
+      "rule_id": "N_PROTEIN_SOURCE",
+      "kind": "threshold",
+      "source_ids": [
+        "S_28050"
+      ],
+      "locator": "附录 C 表 C.1",
+      "conditions": [
+        "首版只有普通预包装食品标签辅助解读能力，不作监管合规审计、实验室检测或药物相互作用判断。对保健食品、特殊膳食食品、婴幼儿配方食品、非普通食品标签、明显采用境外标准或其他版本的标签，保留可辨识事实，提示参考规则不一定适用，不做国标含量声称条件判定。对于无法确定标准版本的普通食品，只显示明确标注为“GB 28050—2011参考口径”的数值参考，不评价其实际标签是否合规。新版实施前后须重新核实适用版本与过渡规则再发布。",
+        "仅按明确基准和可靠的未修约数值比较，包含边界。仅供标签数值参考。",
+        "各基准独立成立。每420 kJ 使用同一计量基准下蛋白质克数 × 420 ÷ 能量(kJ)，能量须可靠且大于0。只核对单一口径时不能宣布总体不符合。蛋白质克数采用附录 A 的60 g NRV。可展示已达到的最高参考条件。"
+      ],
+      "nutrient": "protein",
+      "label": "蛋白质来源",
+      "limits": [
+        {
+          "basis": "per_100g",
+          "operator": "gte",
+          "value": "6",
+          "unit": "g",
+          "nrv_percent": 10
+        },
+        {
+          "basis": "per_100ml",
+          "operator": "gte",
+          "value": "3",
+          "unit": "g",
+          "nrv_percent": 5
+        },
+        {
+          "basis": "per_420kj",
+          "operator": "gte",
+          "value": "3",
+          "unit": "g",
+          "nrv_percent": 5
+        }
+      ]
+    },
+    {
+      "rule_id": "N_PROTEIN_HIGH",
+      "kind": "threshold",
+      "source_ids": [
+        "S_28050"
+      ],
+      "locator": "附录 C 表 C.1",
+      "conditions": [
+        "首版只有普通预包装食品标签辅助解读能力，不作监管合规审计、实验室检测或药物相互作用判断。对保健食品、特殊膳食食品、婴幼儿配方食品、非普通食品标签、明显采用境外标准或其他版本的标签，保留可辨识事实，提示参考规则不一定适用，不做国标含量声称条件判定。对于无法确定标准版本的普通食品，只显示明确标注为“GB 28050—2011参考口径”的数值参考，不评价其实际标签是否合规。新版实施前后须重新核实适用版本与过渡规则再发布。",
+        "仅按明确基准和可靠的未修约数值比较，包含边界。仅供标签数值参考。",
+        "各基准独立成立。每420 kJ 使用同一计量基准下蛋白质克数 × 420 ÷ 能量(kJ)，能量须可靠且大于0。只核对单一口径时不能宣布总体不符合。蛋白质克数采用附录 A 的60 g NRV。可展示已达到的最高参考条件。"
+      ],
+      "nutrient": "protein",
+      "label": "高/富含蛋白质",
+      "limits": [
+        {
+          "basis": "per_100g",
+          "operator": "gte",
+          "value": "12",
+          "unit": "g",
+          "nrv_percent": 20
+        },
+        {
+          "basis": "per_100ml",
+          "operator": "gte",
+          "value": "6",
+          "unit": "g",
+          "nrv_percent": 10
+        },
+        {
+          "basis": "per_420kj",
+          "operator": "gte",
+          "value": "6",
+          "unit": "g",
+          "nrv_percent": 10
+        }
+      ]
+    },
+    {
+      "rule_id": "LG_MATCH",
+      "kind": "project_policy",
+      "source_ids": [
+        "S_7718"
+      ],
+      "locator": "03 §2.3",
+      "conditions": [
+        "对标签、关注词做 Unicode NFKC、大小写、首尾空白规范化；允许分隔符拆分明确列出的多项配料，括号中明确列出的子配料可独立匹配；保存原始文本及 field_id。只按独立词精确匹配，不任意子串、拼音、向量相似度或 LLM 常识扩张。不能把可可脂、乳酸、乳酸钠、硬脂酰乳酸钠解释为必有乳，把“蛋白质”解释为蛋，把“植物油”解释为大豆或花生。",
+        "若标签明确写出来源，如“乳化剂（大豆磷脂）”，可识别其中独立且明确的来源：项目启用附加词项“大豆磷脂”“大豆卵磷脂”“soy lecithin”（KB_SOY_LECITHIN，S_SOY）；未写来源的“磷脂”“卵磷脂”不直接匹配大豆或蛋。对歧义词应用下表的 LG_AMBIGUITY，不推断肯定含有特定成分。",
+        "仅来源含义存在明确证据冲突、歧义或者关键子配料未展开时，对所影响的关注项使用 unknown。禁止把一般食品品类词、正面宣传语或未经证实的模型推测当作配料阳性证据。",
+        "否定项（如“不含花生”“无乳糖”）不是 contains；除非同时存在独立正向证据，否则不触发 detected/potential。否定声明不能保证零含量、无交叉接触，也不能覆盖已列出的相反配料。如果相反证据确实存在，保留明确的正向证据并提示冲突；若图像互相矛盾、无法核实真伪，则在证实前 unknown 并要求核对。",
+        "自定义关注成分默认只精确匹配该独立词与相关正向声明，不自动使用过敏原类别扩大自定义词；例如自定义“白砂糖”不等价于葡萄糖浆或所有糖。若确切匹配不存在、但确实有相关来源不明或图片缺失，按覆盖规则处理，不猜。"
+      ],
+      "strategy": "match",
+      "normalization": [
+        "NFKC",
+        "casefold",
+        "trim"
+      ]
+    },
+    {
+      "rule_id": "LG_AMBIGUITY",
+      "kind": "project_policy",
+      "source_ids": [],
+      "locator": "03 §2.3",
+      "conditions": [
+        "只在相关来源未确认且没有可靠阳性证据时适用。已核实明确来源的字段不套用。",
+        "未展开复合配料影响所有已选过敏原类别的覆盖；自定义词仅在缺失区域可能影响该项时为 unknown。",
+        "歧义词不构成来源阳性证据；自定义可以匹配字面。词表外相关缺失使用 LG_COVERAGE。"
+      ],
+      "strategy": "ambiguity",
+      "entries": [
+        {
+          "terms": [
+            "面粉",
+            "淀粉",
+            "高筋粉",
+            "低筋粉"
+          ],
+          "focus_ids": [
+            "gluten_cereals"
+          ],
+          "condition": "来源未明",
+          "scope": "listed_categories"
+        },
+        {
+          "terms": [
+            "植物油",
+            "混合植物油"
+          ],
+          "focus_ids": [
+            "soy",
+            "peanut",
+            "tree_nuts"
+          ],
+          "condition": "来源未明确",
+          "scope": "listed_categories"
+        },
+        {
+          "terms": [
+            "磷脂",
+            "卵磷脂",
+            "乳化剂"
+          ],
+          "focus_ids": [
+            "soy",
+            "egg"
+          ],
+          "condition": "无具体名称/来源",
+          "scope": "listed_categories"
+        },
+        {
+          "terms": [
+            "水解植物蛋白",
+            "植物蛋白"
+          ],
+          "focus_ids": [
+            "soy",
+            "gluten_cereals"
+          ],
+          "condition": "未写明来源",
+          "scope": "listed_categories"
+        },
+        {
+          "terms": [
+            "白蛋白",
+            "albumin",
+            "溶菌酶"
+          ],
+          "focus_ids": [
+            "egg",
+            "milk"
+          ],
+          "condition": "未写明来源",
+          "scope": "listed_categories"
+        },
+        {
+          "terms": [
+            "植物奶油",
+            "植脂末",
+            "奶精"
+          ],
+          "focus_ids": [
+            "milk",
+            "soy"
+          ],
+          "condition": "未写明来源",
+          "scope": "listed_categories"
+        },
+        {
+          "terms": [
+            "混合坚果"
+          ],
+          "focus_ids": [
+            "tree_nuts",
+            "peanut"
+          ],
+          "condition": "实际内容不明",
+          "scope": "listed_categories"
+        },
+        {
+          "terms": [
+            "食用香精",
+            "复合调味料",
+            "未展开的复合配料"
+          ],
+          "focus_ids": [],
+          "condition": "子配料或来源不可核对",
+          "scope": "all_selected_allergens"
+        }
+      ]
+    },
+    {
+      "rule_id": "LG_DETECTED",
+      "kind": "project_policy",
+      "source_ids": [
+        "S_7718"
+      ],
+      "locator": "03 §3.1",
+      "conditions": [
+        "完整可读的正向配料项或 contains 声明命中当前关注词/活动映射；显示真实原文及来源，“当前标签列有与关注项相关的成分”。",
+        "按商品、成员、关注项独立计算。仅用于成分筛查。证据无法核实时不能强行赋阳性。"
+      ],
+      "strategy": "detected",
+      "status": "detected",
+      "priority": 1
+    },
+    {
+      "rule_id": "LG_POTENTIAL",
+      "kind": "project_policy",
+      "source_ids": [
+        "S_7718"
+      ],
+      "locator": "03 §3.1",
+      "conditions": [
+        "未检出可核实明确配料时，明确的 may_contain / 共线、同设备、可能带入等范围内有对应来源词；显示真实声明及“标签提示可能存在相关成分，实际情况未确认”。",
+        "按商品、成员、关注项独立计算。仅用于成分筛查。证据无法核实时不能强行赋阳性。"
+      ],
+      "strategy": "potential",
+      "status": "potential",
+      "priority": 2
+    },
+    {
+      "rule_id": "LG_UNKNOWN",
+      "kind": "project_policy",
+      "source_ids": [
+        "S_7718"
+      ],
+      "locator": "03 §3.1",
+      "conditions": [
+        "没有可靠阳性，但存在当前相关的配料或声明缺失、截断、不清楚、未展开且可能相关的复合词、含义不明、冲突或覆盖不足；具体解释缺失并提出核对/补拍请求。",
+        "按商品、成员、关注项独立计算。仅用于成分筛查。证据无法核实时不能强行赋阳性。"
+      ],
+      "strategy": "unknown",
+      "status": "unknown",
+      "priority": 3
+    },
+    {
+      "rule_id": "LG_NOT_DETECTED",
+      "kind": "project_policy",
+      "source_ids": [
+        "S_7718"
+      ],
+      "locator": "03 §3.1",
+      "conditions": [
+        "无正向匹配及相关歧义，且当前有关配料与致敏声明检查覆盖充分；仅表述“在当前可核对的标签范围及本知识词表内暂未检出相关匹配，不代表无该成分或可安全食用”。",
+        "按商品、成员、关注项独立计算。仅用于成分筛查。证据无法核实时不能强行赋阳性。"
+      ],
+      "strategy": "not_detected",
+      "status": "not_detected",
+      "priority": 4
+    },
+    {
+      "rule_id": "LG_COVERAGE",
+      "kind": "project_policy",
+      "source_ids": [
+        "S_7718"
+      ],
+      "locator": "03 §3.1",
+      "conditions": [
+        "受关注的配料表区域完整可读，sections.ingredients=readable、存在非空配料记录、无影响相关词的 missing/unclear/conflict/unsupported 等 Issue，且不存在可见未解析片段。模型标记 readable 只是必要而非充分条件；若不能从输入/字段核实区域完整（如拍摄截断、只拍包装正面），不得把“暂未识别”当作“暂未检出”。",
+        "对过敏原类别，还须 sections.declarations=readable、存在实际可核对的致敏声明文本（可以是针对其他致敏类别的明确声明），无相关冲突、歧义或遗漏。如未拍到声明或完全无声明，现有契约缺少对完整无声明包装的可靠证明，首版保守返回 unknown，并可说“当前配料表未见匹配，未取得可核对的致敏声明”；并非强制要求厂家标示。即便存在声明，仍要提示标签的天然局限。",
+        "精确的自定义配料关注，仅在配料区域覆盖充分、且没有已见相关可能声明或显著相关歧义时允许 not_detected；声明区域缺失时限制语明确是“当前配料表中暂未检出指定词，声明或交叉接触情况未确认”。如果用户实际问的是过敏或交叉接触范围，按过敏原的保守覆盖规则处理，不以自定义词解除约束。",
+        "词表有限；未知来源成分不得自动认为无关，若与当前关注项可能有关则返回 unknown。对已经明确检出但其他区域缺失的结果，保留 detected/potential 证据，并额外说明信息不完备。",
+        "仅基于当前修订 Label，用户更正以 user_edit 标注，不能将人工输入声称为原图实证。正反向证据语义来自字段原文和适用规则，不接受模型擅自修改状态。"
+      ],
+      "strategy": "coverage"
+    },
+    {
+      "rule_id": "LG_NORMALIZE",
+      "kind": "project_policy",
+      "source_ids": [
+        "S_28050"
+      ],
+      "locator": "03 §4.3",
+      "conditions": [
+        "仅接收有限非负可靠数值，g 与 mg 允许精确质量换算（1 g=1000 mg）；能源首版使用 kJ，无法核实或适配的其他能量单位保留原文、不得直接参与计算。单位缺失、不支持的单位、截断、同一基准数值冲突、仅有范围或小于某值的非精确数据，保留标签原文并将该项标 unavailable，不用阈值数字代替实测含量。",
+        "标示每100 g 或每100 mL 的数值直接规范化；若为每份，且标出正的每份重量(g)或体积(mL)，可将数值乘100/每份量，设置相应 basis。不得使用净含量、假定一袋等于一份或密度猜测换算。若每份量缺失而原值及单位明确，可保留每份规范值供查看，但两款食品的每份大小无明确共同基准时不能直接比较；也不能做每100 g/mL 参考条件判定。若每份蛋白质与能量均明确且同份，则仍可独立核对每420 kJ 参考条件。未知 basis 不可用。数量为 0 的已明确标示字段可用；未知绝不是 0。",
+        "同一商品同一营养素有多个基准时，保留对应字段，不把它们混为一个数。如果直接标示的每100单位与由每份换算的结果差异可能来自标签修约，优先直接标示的每100单位值并保留原文；存在无法解释冲突时受影响值 unavailable，提示核对。",
+        "使用 Decimal 或等效精确十进制方式解析、换算和判阈；展示时才合理修约。字段原文用于追溯；所有可算字段的 reference_note 明确适用基准，引用实际适用的规则。"
+      ],
+      "strategy": "normalize",
+      "mass_mg_per_g": 1000,
+      "energy_unit": "kJ",
+      "reference_quantity": 100
+    },
+    {
+      "rule_id": "LG_COMPARE",
+      "kind": "project_policy",
+      "source_ids": [
+        "S_28050"
+      ],
+      "locator": "03 §4.3",
+      "conditions": [
+        "双品只选同营养素、同单位、同基准、可靠且可比较的记录；优先共同每100 g 或共同每100 mL，有多个候选按共同明确基准择一，剩余作为原标签证据。不能无密度换算 g 与 mL；每份对比仅在明确份量和一致单位、实际相同的份量条件下可做，首版优先归一到每100单位。不同基准不可比时 Difference.status=unavailable，delta_b_minus_a=null，note 说明原因。",
+        "delta_b_minus_a = B − A；正负号按 A、B 的实际顺序显示；绝对差可展示但不替代有符号差。不比较的 other 不以同一枚举误认为同一营养素。不输出虚构差值、总体优劣或成员可食用结论。",
+        "使用 Decimal 或等效精确十进制方式解析、换算和判阈；展示时才合理修约。字段原文用于追溯；所有可算字段的 reference_note 明确适用基准，引用实际适用的规则。"
+      ],
+      "strategy": "compare",
+      "delta_order": [
+        "B",
+        "A"
+      ]
+    }
+  ]
+}
