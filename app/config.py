@@ -18,12 +18,15 @@ class Settings:
     model_api_key: SecretStr = field(default_factory=lambda: SecretStr(""), repr=False)
     vision_model: str = ""
     text_model: str = ""
-    model_timeout_seconds: float = 30
+    model_timeout_seconds: float = 30  # Text calls retain the existing setting.
+    vision_timeout_seconds: float = 60
     request_deadline_seconds: float = 90
     app_host: str = "127.0.0.1"
     app_port: int = 8000
 
     def __post_init__(self):
+        if not 0 < self.vision_timeout_seconds <= 60:
+            raise ValueError("VISION_TIMEOUT_SECONDS must be in (0, 60].")
         if not 0 < self.model_timeout_seconds <= 30:
             raise ValueError("MODEL_TIMEOUT_SECONDS must be in (0, 30].")
         if not 0 < self.request_deadline_seconds <= 90:
@@ -54,6 +57,7 @@ def load_settings(
         vision_model=values.get("VISION_MODEL") or "",
         text_model=values.get("TEXT_MODEL") or "",
         model_timeout_seconds=number("MODEL_TIMEOUT_SECONDS", 30, float),
+        vision_timeout_seconds=number("VISION_TIMEOUT_SECONDS", 60, float),
         request_deadline_seconds=number("REQUEST_DEADLINE_SECONDS", 90, float),
         app_host=values.get("APP_HOST") or "127.0.0.1",
         app_port=number(port_name, 8000, int),

@@ -91,7 +91,8 @@ def test_actual_transport_timeout_is_not_retried():
         await asyncio.sleep(1)
         return httpx2.Response(200, content=sse())
     with pytest.raises(ModelFailure) as caught:
-        execute(client_for(handler), timeout=0.02)
+        # Allow SDK setup to finish before timing out inside the 1 s mock transport.
+        execute(client_for(handler), timeout=0.2)
     assert caught.value.status == 504 and caught.value.retry is False
     assert len(calls) == 1
 

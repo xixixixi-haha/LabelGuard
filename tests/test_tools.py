@@ -94,6 +94,33 @@ def test_screening(ingredient, declaration, focus, status, rule):
         assert result.field_ids == ["f0"]
 
 
+@pytest.mark.parametrize("text,kind,status", [
+    ("本产品原材料中含有：小麦、大豆、乳成分，请注意。", "contains", "detected"),
+    ("可能含有乳成分", "may_contain", "potential"),
+])
+@pytest.mark.parametrize("ingredient,partial", [("米", True), ("植脂末", False), ("植脂末", True)])
+def test_milk_declaration_priority(text, kind, status, ingredient, partial):
+    label = product(field(ingredient), decl(text, kind))
+    if partial:
+        label["sections"]["ingredients"] = "partial"
+        label["issues"] = [issue("ingredients", "unclear")]
+    item = screen(label)
+    assert item.status == status
+    assert item.field_ids == ["f1"]
+    assert set(item.rule_ids) == {"LG_MATCH", "A_MILK", "LG_" + status.upper()}
+    assert "信息不完备" in item.explanation
+
+
+def test_negative_milk_declaration():
+    negative = decl("不含乳成分", "other")
+    alone = screen(product(field("米"), negative))
+    assert alone.status == "unknown" and "A_MILK" not in alone.rule_ids
+    assert screen(product(field("米"), negative, decl())).status == "not_detected"
+    conflict = screen(product(field("牛乳"), negative))
+    assert conflict.status == "detected" and "否定" in conflict.explanation
+    assert conflict.field_ids == ["f0", "f1"]
+
+
 def test_r06_r07_missing_partial_negative_and_actual_declaration():
     for label in (product(field("米…")), product(decl("不含花生")), product(field("米"), decl("含量30%", "other")),
                   product(field("米"), decl(), issues=[issue("ingredients", "missing")])):

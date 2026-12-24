@@ -1,4 +1,4 @@
-"""Same-origin HTTP service; only the label parsing business route is implemented."""
+"""Same-origin HTTP service."""
 
 import asyncio
 from pathlib import Path
@@ -10,7 +10,8 @@ from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException
 
 from app.config import Settings, load_settings
-from app.contracts import Error, ParseResponse
+from app.contracts import AnalysisResult, Error, ParseResponse
+from app.agent import analyze_request
 from app.model_client import ModelClient
 from app.parse_route import parse_request
 
@@ -44,6 +45,7 @@ def create_app(settings: Settings | None = None, *, model_client=None) -> FastAP
     service.state.model_client = model_client if model_client is not None else ModelClient(service.state.settings)
     service.state.model_gate = asyncio.Semaphore(2)
     service.state.image_gate = asyncio.Semaphore(2)
+    service.state.analysis_gate = asyncio.Semaphore(2)
 
     @service.exception_handler(HTTPException)
     async def http_error(request: Request, exc: HTTPException):
@@ -83,7 +85,7 @@ def create_app(settings: Settings | None = None, *, model_client=None) -> FastAP
 
     service.add_api_route("/api/v1/catalog", unavailable, methods=["GET"])
     service.add_api_route("/api/v1/labels/parse", parse_request, methods=["POST"], response_model=ParseResponse)
-    service.add_api_route("/api/v1/analyze", unavailable, methods=["POST"])
+    service.add_api_route("/api/v1/analyze", analyze_request, methods=["POST"], response_model=AnalysisResult)
     service.mount("/static", StaticFiles(directory=STATIC), name="static")
     return service
 

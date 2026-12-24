@@ -106,7 +106,7 @@ def lookup(label, query, kb):
     return notes
 
 
-def screen_item(label, items, focus, allergen, kb):
+def screen_item(label, items, focus, allergen, kb, *, require_declarations=False):
     ambiguity = kb.get_rule("LG_AMBIGUITY")["entries"]
     ambiguous = {normalize_term(term) for group in ambiguity
                  if focus in group["focus_ids"] or group["scope"] == "all_selected_allergens"
@@ -148,7 +148,7 @@ def screen_item(label, items, focus, allergen, kb):
     reasons = []
     if missing_i:
         reasons.append("配料表缺失、不完整或有待核对的问题")
-    if missing_d and allergen:
+    if missing_d and (allergen or require_declarations):
         reasons.append("未取得完整可核对的致敏声明")
     if uncertain:
         reasons.append("存在来源未明确的配料或声明")

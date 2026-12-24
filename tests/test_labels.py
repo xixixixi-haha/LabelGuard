@@ -370,7 +370,7 @@ def test_actual_call_timeout_and_remaining_budget_not_just_sdk_parameter():
     model = FakeModel(slow)
     started = monotonic()
     with pytest.raises(HTTPException) as caught:
-        run_parse(model=model, settings=Settings(model_timeout_seconds=0.03))
+        run_parse(model=model, settings=Settings(vision_timeout_seconds=0.03))
     assert caught.value.status_code == 504 and len(model.calls) == 1
     assert monotonic() - started < 0.5
     model = FakeModel()

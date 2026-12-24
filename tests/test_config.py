@@ -9,6 +9,7 @@ def test_defaults_without_dotenv_or_model():
     settings = load_settings(env_file=None, environ={})
     assert settings.model_api_key.get_secret_value() == ""
     assert settings.model_timeout_seconds == 30
+    assert settings.vision_timeout_seconds == 60
     assert settings.request_deadline_seconds == 90
     assert settings.app_host == "127.0.0.1"
     assert settings.app_port == 8000
@@ -29,6 +30,7 @@ def test_environment_precedence_and_no_dotenv_writes(tmp_path):
 
 
 @pytest.mark.parametrize("name,value", [
+    ("VISION_TIMEOUT_SECONDS", "61"), ("VISION_TIMEOUT_SECONDS", "0"),
     ("MODEL_TIMEOUT_SECONDS", "60"), ("MODEL_TIMEOUT_SECONDS", "0"),
     ("MODEL_TIMEOUT_SECONDS", "nan"), ("MODEL_TIMEOUT_SECONDS", "inf"),
     ("REQUEST_DEADLINE_SECONDS", "91"), ("REQUEST_DEADLINE_SECONDS", "-1"),
@@ -43,7 +45,8 @@ def test_invalid_runtime_limits_are_rejected_without_echoing_values(name, value)
 
 def test_limits_can_be_lowered():
     settings = load_settings(env_file=None, environ={
-        "MODEL_TIMEOUT_SECONDS": "20", "REQUEST_DEADLINE_SECONDS": "60",
+        "MODEL_TIMEOUT_SECONDS": "20", "VISION_TIMEOUT_SECONDS": "45", "REQUEST_DEADLINE_SECONDS": "60",
     })
     assert settings.model_timeout_seconds == 20
+    assert settings.vision_timeout_seconds == 45
     assert settings.request_deadline_seconds == 60

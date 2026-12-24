@@ -205,28 +205,32 @@ async def parse_label_vision(product_id, new_images, previous_label, *, client, 
         return previous
     if len(hashes) > 6:
         raise HTTPException(413)
+    # A caller with a single paid attempt may opt out of both retry paths.
+    retry_allowed = getattr(client, "allow_vision_retry", True)
     for attempt in range(2):
         call_started = monotonic()
-        timeout = min(settings.model_timeout_seconds, deadline - call_started)
+        timeout = min(settings.vision_timeout_seconds, deadline - call_started)
         if timeout <= 0:
             raise HTTPException(504)
         reply = None
         try:
             async with asyncio.timeout(timeout):
                 reply = await client.vision(images, timeout)
+            if monotonic() - call_started >= timeout:
+                raise TimeoutError
             name, fields, sections, issues = convert_draft(strict_json(reply.text), sources)
             result = merge_label(product_id, sources, name, fields, sections, issues, previous)
             if monotonic() >= deadline:
                 raise HTTPException(504)
         except (TimeoutError, ModelFailure) as error:
             event(trace, "model", "parse_label_vision", call_started, "error")
-            if isinstance(error, ModelFailure) and error.retry and attempt == 0:
+            if retry_allowed and isinstance(error, ModelFailure) and error.retry and attempt == 0:
                 continue
             raise HTTPException(error.status if isinstance(error, ModelFailure) else 504) from None
         except (ValueError, ValidationError):
             event(trace, "model", "parse_label_vision", call_started, "error",
                   model=reply.model if reply else None, usage=reply.usage if reply else None)
-            if attempt == 0:
+            if retry_allowed and attempt == 0:
                 continue
             raise HTTPException(502) from None
         event(trace, "model", "parse_label_vision", call_started, model=reply.model,

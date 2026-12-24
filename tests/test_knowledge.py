@@ -36,7 +36,8 @@ def test_frozen_id_sets_and_version(repo):
     expected |= {"KB_SOY_LECITHIN", "LG_MATCH", "LG_AMBIGUITY", "LG_COVERAGE", "LG_NORMALIZE", "LG_COMPARE"}
     assert set(repo.rule_ids) == expected
     assert set(repo.source_ids) == {row[0] for row in table("1.2")}
-    assert repo.knowledge_version == "v1.0"
+    assert repo.knowledge_version == "v1.1"
+    assert f"- 版本：{repo.knowledge_version}" in SPEC.splitlines()
     assert tuple((item["id"], item["label"]) for item in repo.allergen_options) == tuple(row[:2] for row in table("2.1"))
     assert tuple((item["id"], item["label"]) for item in repo.nutrition_options) == tuple(row[:2] for row in table("4.1"))
 

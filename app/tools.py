@@ -24,7 +24,8 @@ TOOL_ARGS = MappingProxyType({
 class RequestContext:
     """Snapshot validated input. Create a new context for each request/revision."""
 
-    def __init__(self, labels, profiles=(), knowledge=None):
+    def __init__(self, labels, profiles=(), knowledge=None, *, require_declarations=False):
+        self._require_declarations = require_declarations
         self._kb = KnowledgeRepository() if knowledge is None else knowledge
         self._labels = {}
         self._profiles = {}
@@ -47,6 +48,9 @@ class RequestContext:
             if any(not normalize_term(word) for word in profile.ingredient_focus):
                 raise DomainError("Empty ingredient focus")
             self._profiles[profile.profile_id] = profile
+
+    def matches_snapshot(self, labels, profiles):
+        return list(self._labels.values()) == labels and list(self._profiles.values()) == profiles
 
     def invoke(self, name, arguments):
         if name not in TOOL_ARGS:
@@ -78,6 +82,16 @@ class RequestContext:
             self._check_refs(label, [value.field_id], value.rule_ids)
         return values
 
+    def unclear_sections(self, product_id):
+        label = self._label(product_id)
+        rows = list(entries(label, self._kb))
+        unclear = {entry.field.observation.section for entry in rows if entry.broken or not entry.terms}
+        if not any(entry.field.observation.section == "declarations"
+                   and entry.polarity in {"contains", "may_contain"}
+                   and any(self._kb.match_term(term) for term in entry.terms) for entry in rows):
+            unclear.add("declarations")
+        return unclear
+
     def normalize_nutrition(self, product_id):
         args = NormalizeArgs(product_id=product_id)
         label = self._label(args.product_id)
@@ -93,7 +107,8 @@ class RequestContext:
         screening = []
         for allergen, focuses in ((True, profile.allergen_focus), (False, profile.ingredient_focus)):
             for focus in dict.fromkeys(focuses):
-                result = screen_item(label, items, focus, allergen, self._kb)
+                result = screen_item(label, items, focus, allergen, self._kb,
+                                     require_declarations=self._require_declarations)
                 self._check_refs(label, result.field_ids, result.rule_ids)
                 screening.append(result)
         nutrition_ids = [f.field_id for focus in dict.fromkeys(profile.nutrition_focus)
