@@ -23,6 +23,7 @@ class Settings:
     request_deadline_seconds: float = 90
     app_host: str = "127.0.0.1"
     app_port: int = 8000
+    model_request_limit: int | None = None
 
     def __post_init__(self):
         if not 0 < self.vision_timeout_seconds <= 60:
@@ -31,6 +32,8 @@ class Settings:
             raise ValueError("MODEL_TIMEOUT_SECONDS must be in (0, 30].")
         if not 0 < self.request_deadline_seconds <= 90:
             raise ValueError("REQUEST_DEADLINE_SECONDS must be in (0, 90].")
+        if self.model_request_limit is not None and self.model_request_limit < 0:
+            raise ValueError("MODEL_REQUEST_LIMIT must be non-negative.")
         if not 1 <= self.app_port <= 65535:
             raise ValueError("APP_PORT / PORT must be in [1, 65535].")
 
@@ -61,4 +64,6 @@ def load_settings(
         request_deadline_seconds=number("REQUEST_DEADLINE_SECONDS", 90, float),
         app_host=values.get("APP_HOST") or "127.0.0.1",
         app_port=number(port_name, 8000, int),
+        model_request_limit=(number("MODEL_REQUEST_LIMIT", 0, int)
+                             if "MODEL_REQUEST_LIMIT" in values else None),
     )

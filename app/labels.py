@@ -226,6 +226,8 @@ async def parse_label_vision(product_id, new_images, previous_label, *, client, 
             event(trace, "model", "parse_label_vision", call_started, "error")
             if retry_allowed and isinstance(error, ModelFailure) and error.retry and attempt == 0:
                 continue
+            if isinstance(error, ModelFailure) and error.status == 429:
+                raise HTTPException(429, detail="provider_rate_limited") from None
             raise HTTPException(error.status if isinstance(error, ModelFailure) else 504) from None
         except (ValueError, ValidationError):
             event(trace, "model", "parse_label_vision", call_started, "error",

@@ -1,14 +1,20 @@
-# Deny by default: only the E1 runtime and its pinned requirements are sent.
+# Runtime allowlist. Keep private files, tests, and evidence outside the context.
 **
 !Dockerfile
 !.dockerignore
 !requirements.txt
 !app/
-!app/main.py
-!app/config.py
-!app/contracts.py
+!app/*.py
 !app/static/
 !app/static/index.html
 !app/static/styles.css
+!app/static/*.js
+!app/static/examples/
+!app/static/examples/weight-control-yogurt.webp
+!app/static/examples/allergen-noodles.webp
 !schemas/
 !schemas/contract.json
+!data/
+!data/knowledge.json
+!data/sources.json
+!data/demo_profiles.json

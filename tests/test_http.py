@@ -10,7 +10,7 @@ from jsonschema import Draft202012Validator
 import pytest
 
 from app.config import load_settings
-from app.contracts import Error
+from app.contracts import Catalog, Error
 from app.main import create_app
 
 
@@ -76,9 +76,29 @@ def test_workbench_and_styles_load_without_results(client):
     assert response.headers["content-type"].startswith("text/html")
     assert 'name="viewport"' in response.text
     assert "通用速查" in response.text
-    assert "当前没有食品分析结果" in response.text
-    assert "尚未评测" in response.text
-    assert '<script' not in response.text
+    assert '<script type="module" src="/static/app.js"></script>' in response.text
+    modules = {}
+    for module in ("app", "api", "render", "state", "images", "crop", "navigation", "agent", "reports",
+                   "profiles", "trace", "selection", "references", "validation", "schema"):
+        script = client.get(f"/static/{module}.js")
+        modules[module] = script.text
+        assert script.status_code == 200
+        assert "javascript" in script.headers["content-type"]
+        assert all(token not in script.text for token in ("innerHTML", "outerHTML", "insertAdjacentHTML", "eval("))
+    schema = json.loads(modules["schema"].split("export const definitions = ")[1].strip().removesuffix(";"))
+    for key, definition in schema.items():
+        assert definition == SCHEMA["$defs"][key]
+    for root in ("Catalog", "ParseResponse", "Label", "AnalysisResult", "AnalyzeRequest"):
+        assert root in schema
+    refs = json.loads(modules["references"].split("export const references = ")[1].strip().removesuffix(";"))
+    for key, filename, identifier, fields in [
+        ("sources", "sources.json", "source_id", ["title", "url", "locator"]),
+        ("rules", "knowledge.json", "rule_id", ["locator", "source_ids", "conditions"]),
+    ]:
+        rows = json.loads((ROOT / "data" / filename).read_bytes())
+        if key == "rules":
+            rows = rows["rules"]
+        assert refs[key] == {r[identifier]: {k: r[k] for k in fields} for r in rows}
     css = client.get("/static/styles.css")
     assert css.status_code == 200
     assert css.headers["content-type"].startswith("text/css")
@@ -89,12 +109,38 @@ def test_no_real_evaluation(client):
     assert "尚无实际运行" in payload["message"]
 
 
-@pytest.mark.parametrize("method,path", [
-    ("GET", "/api/v1/catalog"),
-])
-def test_unimplemented_business_never_succeeds(client, method, path):
-    payload = assert_error(client.request(method, path), 503, "provider_unavailable")
-    assert "尚未实现" in payload["message"]
+def test_catalog_offline(client):
+    response = client.get("/api/v1/catalog")
+    assert response.status_code == 200
+    data = response.json()
+    Draft202012Validator({"$ref": "#/$defs/Catalog", "$defs": SCHEMA["$defs"]}).validate(data)
+    catalog = Catalog.model_validate(data)
+    assert [item.example_id for item in catalog.examples] == ["weight-control-yogurt", "allergen-noodles"]
+    for item in catalog.examples:
+        product, = item.products
+        assert product.slot == "A"
+        path, = product.image_paths
+        assert path == f"/static/examples/{item.example_id}.webp"
+        image = client.get(path)
+        assert image.status_code == 200 and image.headers["content-type"] == "image/webp"
+    knowledge = json.loads((ROOT / "data/knowledge.json").read_bytes())
+    for field in ("allergen_options", "nutrition_options"):
+        assert data[field] == knowledge[field]
+        assert len(data[field]) == 8
+    assert [(p.profile_id, p.nickname, p.is_demo, p.allergen_focus, p.ingredient_focus, p.nutrition_focus)
+            for p in catalog.demo_profiles] == [
+        ("demo_1", "演示成员·乳成分关注", True, ["milk"], ["白砂糖"], ["sugar"]),
+        ("demo_2", "演示成员·花生/大豆关注", True, ["peanut", "soy"], [], ["sodium"]),
+        ("demo_3", "演示成员·蛋/谷物关注", True, ["egg", "gluten_cereals"], [], ["protein", "fat"]),
+    ]
+
+
+@pytest.mark.parametrize("broken", ["knowledge.json", "sources.json", "demo_profiles.json"])
+def test_catalog_corrupt_data(client, tmp_path, monkeypatch, broken):
+    for name in ("knowledge.json", "sources.json", "demo_profiles.json"):
+        (tmp_path / name).write_bytes(b"{" if name == broken else (ROOT / "data" / name).read_bytes())
+    monkeypatch.setattr("app.main.DATA_DIR", tmp_path)
+    assert_error(client.get("/api/v1/catalog"), 500, "schema_error")
 
 
 def test_analyze_requires_json_input(client):

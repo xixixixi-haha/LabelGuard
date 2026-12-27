@@ -68,5 +68,68 @@
     "url": "https://inspection.canada.ca/en/food-labels/labelling/industry/food-allergen-labelling",
     "locator": "allergen source names 及例子",
     "checked_at": "2026-12-23"
+  },
+  {
+    "source_id": "S_CAL",
+    "title": "NIST — Calorie",
+    "url": "https://www.nist.gov/glossary-term/19621",
+    "locator": "Calorie，2023，1 cal = 4.184 J",
+    "checked_at": "2026-12-26"
+  },
+  {
+    "source_id": "S_FAT",
+    "title": "NHS — Facts about fat",
+    "url": "https://www.nhs.uk/live-well/eat-well/food-types/different-fats-nutrition/",
+    "locator": "Why we need some fat，脂肪供能和分类",
+    "checked_at": "2026-12-26"
+  },
+  {
+    "source_id": "S_PALM",
+    "title": "Malaysian Palm Oil Board — Palm Oil Technical Bulletin 6/4",
+    "url": "https://palmoilis.mpob.gov.my/publications/POTB/59dc42aff032c-potbv6n4.pdf#page=3",
+    "locator": "PDF 第3页，instant noodles 油炸工序",
+    "checked_at": "2026-12-26"
+  },
+  {
+    "source_id": "S_MSG",
+    "title": "FDA — Questions and Answers on Monosodium glutamate",
+    "url": "https://www.fda.gov/food/food-additives-petitions/questions-and-answers-monosodium-glutamate-msg",
+    "locator": "What is MSG，谷氨酸钠盐与鲜味",
+    "checked_at": "2026-12-26"
+  },
+  {
+    "source_id": "S_FLAVOR",
+    "title": "FDA — Substances Added to Food",
+    "url": "https://hfpappexternal.fda.gov/scripts/fdcc/index.cfm?id=MONOSODIUMGLUTAMATE&set=FoodSubstances",
+    "locator": "MONOSODIUM GLUTAMATE，Technical Effect，FLAVOR ENHANCER",
+    "checked_at": "2026-12-26"
+  },
+  {
+    "source_id": "S_SUCROSE",
+    "title": "北京市市场监督管理局《什么是“0糖”食品？》",
+    "url": "https://scjgj.beijing.gov.cn/hdjl/xfts/202104/t20210422_2366291.html",
+    "locator": "2021-04-22，无蔗糖及其他糖段落",
+    "checked_at": "2026-12-26"
+  },
+  {
+    "source_id": "S_LACTOSE",
+    "title": "NIDDK — Definition & Facts for Lactose Intolerance",
+    "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/lactose-intolerance/definition-facts",
+    "locator": "What is lactose intolerance，乳糖和牛奶过敏",
+    "checked_at": "2026-12-26"
+  },
+  {
+    "source_id": "S_FACTORS",
+    "title": "国家卫生计生委 GB 28050—2011 问答修订版（汉中市市场监管局存档）",
+    "url": "https://amr.hanzhong.gov.cn/hzsjgj/aqbz/201808/9837c0154f0847619dcece2549f30624/files/%E9%97%AE%E7%AD%94.pdf#page=5",
+    "locator": "（二十三）能量折算表及糖醇说明",
+    "checked_at": "2026-12-26"
+  },
+  {
+    "source_id": "S_CARBS",
+    "title": "二七区政府公开《预包装食品营养标签通则》问答",
+    "url": "https://public.erqi.gov.cn/D48Y/1943216.jhtml",
+    "locator": "表2及碳水化合物的加减法计算段",
+    "checked_at": "2026-12-26"
   }
 ]

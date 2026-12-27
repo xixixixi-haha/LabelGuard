@@ -4,6 +4,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     APP_HOST=0.0.0.0 \
     APP_PORT=8000 \
+    MODEL_REQUEST_LIMIT=0 \
+    VISION_TIMEOUT_SECONDS=60 \
     MODEL_TIMEOUT_SECONDS=30 \
     REQUEST_DEADLINE_SECONDS=90
 
@@ -13,6 +15,7 @@ RUN python -m pip install --no-cache-dir -r requirements.txt
 
 COPY app/ ./app/
 COPY schemas/ ./schemas/
+COPY data/ ./data/
 
 USER 10001:10001
 EXPOSE 8000

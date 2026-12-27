@@ -97,7 +97,19 @@ def _validate_threshold(rule, unit):
 def _validate_policy(rule, allergens):
     strategy = rule["strategy"]
     _require(_text(strategy) and rule["rule_id"] == "LG_" + strategy.upper(), "invalid project strategy")
-    if strategy == "match":
+    if strategy.startswith("read_"):
+        approved = {
+            "read_energy": ["S_28050", "S_CAL"], "read_fat": ["S_FAT"],
+            "read_saturated": ["S_FAT"], "read_palm": ["S_PALM"],
+            "read_msg": ["S_MSG", "S_FLAVOR"], "read_sucrose": ["S_SUCROSE", "S_28050"],
+            "read_lactose": ["S_MILK", "S_LACTOSE"],
+        }
+        _require(approved.get(strategy) == rule["source_ids"] and len(rule["conditions"]) == 2,
+                 "invalid reading policy")
+    elif strategy == "energy_split":
+        _require(rule["factors"] == {"carbohydrate": 17, "fat": 37, "protein": 17}
+                 and rule["source_ids"] == ["S_FACTORS", "S_CARBS", "S_FAT"], "invalid energy policy")
+    elif strategy == "match":
         _require(rule["normalization"] == ["NFKC", "casefold", "trim"], "invalid match normalization")
     elif strategy == "ambiguity":
         entries = rule["entries"]

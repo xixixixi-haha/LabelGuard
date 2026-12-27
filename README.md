@@ -1,44 +1,38 @@
-# LabelGuard
-食安哨兵：预包装食品标签采购辅助决策智能体
+# LabelGuard 食安哨兵
 
-当前为 E1 基础骨架，不代表 E1 整体验收通过。健康检查、静态工作台和统一错误响应可离线运行；不创建模型客户端，不需要模型密钥。
+预包装食品标签辅助解读工作台。当前可在本地运行，暂无公网原型、正式评测结果或可公开的真实样品。三个入口显示素材待准备。使用边界和离线证据见 [Day 4 验收报告](docs/day4_acceptance_report.md)。
 
-本地启动（Python 3.11，PowerShell）：
+## 本机运行
 
-```powershell
+Python 3.11，以下为 PowerShell 命令。已有虚拟环境且依赖齐备时只需最后一行。
+
+~~~powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
-```
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --no-proxy-headers --no-access-log
+~~~
 
-浏览器访问 http://127.0.0.1:8000/ ，存活检查 http://127.0.0.1:8000/healthz 返回 `{"status":"ok"}`。仅挂载 `app/static/`，不公开项目目录。
+打开 [工作台](http://127.0.0.1:8000/) 或 [存活检查](http://127.0.0.1:8000/healthz)。首页、静态资源、健康检查和 /api/v1/catalog 无需密钥。发送图片或分析请求可能产生费用。仅检查界面时可先在当前终端设置 $env:MODEL_REQUEST_LIMIT='0'。
 
-配置按进程环境变量、项目根目录 `.env`、默认值的顺序读取，不写入 `.env`。基础启动无需创建 `.env`；需要配置时参考 `.env.example`，仅在不存在私密文件时自行创建，勿覆盖已有文件。模型地址、密钥及模型 ID 均为空占位，不向前端输出配置。正式单次模型调用上限为 30 秒，HTTP 总期限默认 90 秒；配置仅允许下调，探针临时 60 秒授权不进入运行配置。当前没有模型调用，尚不涉及业务调用的期限执行。
+服务端读取进程环境变量，优先于私有 .env。变量名见 .env.example。只在授权后配置 MODEL_BASE_URL、MODEL_API_KEY、VISION_MODEL 和 TEXT_MODEL。图片解析使用 /api/v1/labels/parse，分析及追问使用 /api/v1/analyze。视觉上限 60 秒，文本 30 秒，每 HTTP 请求总计 90 秒，重试不重置。停止等待不保证停止计费。无公开评测时 /api/v1/evaluation/latest 返回 404。
 
-`APP_HOST` 默认 `127.0.0.1`，`APP_PORT` 默认 `8000`，平台 `PORT` 优先于 `APP_PORT`。若要按这些配置启动，运行：
+## 容器与发布条件
 
-```powershell
-.\.venv\Scripts\python.exe -m app.main
-```
+Dockerfile 使用 python -m app.main，APP_HOST=0.0.0.0，端口 PORT 优先于 APP_PORT（默认 8000）。镜像不含 .env，使用平台机密注入。单进程单副本，禁用转发头信任。入口按直接连接地址合计每 600 秒 10 次模型接口请求，最多同时 2 个，超限返回 429。代理后所有用户可能共用额度，需在可信入口验证来源和全局限额。MODEL_REQUEST_LIMIT 是可选的进程生命周期模型接口受理总数，包含无效请求，重启重置。镜像默认 0 拒绝模型接口，本地未配置时只执行频率和并发限制。一次受理可包含多次上游调用，公开前必须单独核实供应商硬额度、HTTPS、手机来源哈希、隐私和教师网络可达性。
 
-使用 Uvicorn CLI 时，监听地址以其 `--host` / `--port` 参数为准。
+~~~powershell
+docker build -t labelguard:day4 .
+docker run --rm -p 127.0.0.1:18080:8000 labelguard:day4
+~~~
 
-当前 HTTP 行为：
+## 隔离验证
 
-| 路径 | 行为 |
-|---|---|
-| `GET /`、`GET /static/styles.css` | 静态工作台骨架及样式，无虚构分析或评测结果 |
-| `GET /healthz` | 200，仅服务存活，不检测模型权限或能力 |
-| `GET /api/v1/evaluation/latest` | 无真实评测记录，返回 404 正式 `Error` |
-| `GET /api/v1/catalog` | 503 正式 `Error`，目录数据尚未实现 |
-| `POST /api/v1/labels/parse`、`POST /api/v1/analyze` | 503 正式 `Error`，未处理输入或调用模型 |
+~~~powershell
+.\.venv\Scripts\python.exe -m pytest -q
+$env:PYTHON=(Resolve-Path .venv/Scripts/python.exe).Path
+node tests/workbench_offline.cjs
+$env:AGENT_SCENARIOS='1'
+node tests/workbench_offline.cjs
+~~~
 
-业务路由的 503 使用正式枚举 `provider_unavailable`、`retryable=false`，消息明确说明尚未实现，等待后续阶段开发。未知路径、静态资源错误、方法错误、输入/输出校验及内部异常统一返回 `Error`；不回传异常正文。`request_id` 当前为契约允许的 `null`，尚未进入业务请求关联。无实际可公开评测文件的读取功能，不把测试记录作为评测结果提供。
-
-本次离线验证（测试阻断外部网络，不调用真实模型）：
-
-```powershell
-.\.venv\Scripts\python.exe -m pytest tests/test_http.py tests/test_config.py -q
-```
-
-已有契约模型及契约测试未改动时，无需重跑此前已通过的 5432 项。模型探针是独立手动验证，本次不执行。既有探针证据见 `docs/day1_probe_report.md`：普通标签指定核心内容及原生函数调用已有记录；建议至少 30 项的长配料表完整性仍未验收。未提供真实线上原型链接，也未完成 E2–E5 业务、实际评测与部署。本地服务启动及骨架测试通过不等于整个 E1 或产品验收通过。
+浏览器脚本需可解析的 Playwright 和本机 Chrome，使用隔离回环服务和合成数据。普通 pytest 阻断外部网络。真实模型探针须独立授权，不属于上述命令。

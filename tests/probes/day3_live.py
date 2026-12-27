@@ -33,6 +33,8 @@ from app.text_protocol import validator
 from app.tools import TOOL_ARGS
 from app.verifier import supported_claims
 
+E109_KNOWLEDGE = "v1.1"  # Pin the historical live experiment.
+
 
 SAMPLE = ROOT.parent / "LabelGuard_samples" / "day3_long_label_01"
 PRODUCT = "day3_long_label_01"
@@ -349,9 +351,9 @@ def execute(stage, run, folder, evidence):
             require(prior["experiment"] == "E1-09" and prior["image_sha256"] == digest
                     and prior["parse_sha256"] == E109_PARSE_SHA256 and prior["run"] == prior["request_id"])
             run = prior["run"]
-            require(KnowledgeRepository().knowledge_version == "v1.1")
+            require(KnowledgeRepository().knowledge_version == E109_KNOWLEDGE)
             require(not (folder / "personal.private.json").exists())
-            evidence.update(run=run, parse_sha256=E109_PARSE_SHA256, knowledge_version="v1.1")
+            evidence.update(run=run, parse_sha256=E109_PARSE_SHA256, knowledge_version=E109_KNOWLEDGE)
         parsed = checked_parse(strict_json(raw), run, digest)
         require(parsed.status != "needs_input")
         label = parsed.label

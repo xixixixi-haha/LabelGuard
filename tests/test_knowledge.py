@@ -32,11 +32,11 @@ def repo():
 
 def test_frozen_id_sets_and_version(repo):
     expected = {row[2] for row in table("2.1")} | {row[-1] for row in table("4.1")}
-    expected |= {row[0] for number in ("2.2", "3.1", "4.2") for row in table(number)}
-    expected |= {"KB_SOY_LECITHIN", "LG_MATCH", "LG_AMBIGUITY", "LG_COVERAGE", "LG_NORMALIZE", "LG_COMPARE"}
+    expected |= {row[0] for number in ("2.2", "3.1", "4.2", "4.4") for row in table(number)}
+    expected |= {"LG_ENERGY_SPLIT", "KB_SOY_LECITHIN", "LG_MATCH", "LG_AMBIGUITY", "LG_COVERAGE", "LG_NORMALIZE", "LG_COMPARE"}
     assert set(repo.rule_ids) == expected
     assert set(repo.source_ids) == {row[0] for row in table("1.2")}
-    assert repo.knowledge_version == "v1.1"
+    assert repo.knowledge_version == "v1.4"
     assert f"- 版本：{repo.knowledge_version}" in SPEC.splitlines()
     assert tuple((item["id"], item["label"]) for item in repo.allergen_options) == tuple(row[:2] for row in table("2.1"))
     assert tuple((item["id"], item["label"]) for item in repo.nutrition_options) == tuple(row[:2] for row in table("4.1"))
@@ -49,7 +49,7 @@ def test_source_metadata_matches_frozen_registration(repo, source_id, record, _)
     title, url = citation[1:].split("](", 1)
     assert dict(source) == {
         "source_id": source_id, "title": title, "url": url,
-        "locator": locator.lstrip("，"), "checked_at": "2026-12-23",
+        "locator": locator.lstrip("，"), "checked_at": "2026-12-26" if source_id in {"S_FACTORS","S_CARBS"} or source_id in {r for _,refs,_ in table("4.4") for r in refs.split()} - {"S_MILK","S_28050"} else "2026-12-23",
     }
 
 

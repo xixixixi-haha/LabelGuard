@@ -10,7 +10,7 @@ from app.contracts import (
 from app.ingredient_rules import entries, lookup, screen_item
 from app.knowledge import KnowledgeRepository, normalize_term
 from app.label_validation import DomainError, validate_label
-from app.nutrition import BASIS, differences, nutrition_values
+from app.nutrition import BASIS, differences, display_number, display_value, nutrition_values
 
 
 TOOL_ARGS = MappingProxyType({
@@ -151,7 +151,16 @@ class RequestContext:
         for row in rows:
             name = names.get(row.nutrient, "其他营养项目")
             if row.status == "comparable":
-                text = f"{name}按{BASIS[row.basis]}比较，后者减前者为 {row.delta_b_minus_a} {row.unit}。"
+                delta = display_number(row.delta_b_minus_a, row.unit)
+                for places in range(14):
+                    av, bv = (display_value(v, row.unit, row.basis, row.nutrient, self._kb, places)
+                              for v in (row.value_a, row.value_b))
+                    if av.lstrip("约") != bv.lstrip("约") or not row.delta_b_minus_a:
+                        break
+                direction = "两者相同" if not row.delta_b_minus_a else (
+                    "B 更高" if row.delta_b_minus_a > 0 else "B 更低")
+                text = (f"按{BASIS[row.basis]}比较{name}，A 为{av} {row.unit}，B 为{bv} {row.unit}。"
+                        f"{direction}（B − A 为{delta} {row.unit}）。")
             else:
                 text = f"{name}无法比较，{row.note}。"
             evidence = [self._evidence(label, [fid], ["LG_NORMALIZE", "LG_COMPARE"])

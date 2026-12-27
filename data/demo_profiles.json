@@ -1,0 +1,5 @@
+[
+  {"profile_id":"demo_1","nickname":"演示成员·乳成分关注","is_demo":true,"allergen_focus":["milk"],"ingredient_focus":["白砂糖"],"nutrition_focus":["sugar"]},
+  {"profile_id":"demo_2","nickname":"演示成员·花生/大豆关注","is_demo":true,"allergen_focus":["peanut","soy"],"ingredient_focus":[],"nutrition_focus":["sodium"]},
+  {"profile_id":"demo_3","nickname":"演示成员·蛋/谷物关注","is_demo":true,"allergen_focus":["egg","gluten_cereals"],"ingredient_focus":[],"nutrition_focus":["protein","fat"]}
+]

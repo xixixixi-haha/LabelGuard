@@ -5,6 +5,7 @@ import re
 
 from app.contracts import Field, IngredientNote, ScreeningItem
 from app.knowledge import normalize_term
+from app.intent import USES
 
 
 NEGATIVE = re.compile(r"^(?:不含有任何|不含有?|未含有?|无添加|未添加|不添加|无|does not contain\b|free from\b)\s*:?")
@@ -97,6 +98,12 @@ def lookup(label, query, kb):
                     detail += rule["explanation"] + "。"
         else:
             detail = "仅记录原文，知识未覆盖或证据不足，无法确认来源。"
+        if (row.section == "ingredients" and row.name == row.text and row.name in USES
+                and not unreliable(label, field) and len(group) == 1
+                and not group[0].broken and group[0].polarity == "contains"):
+            rid = USES[row.name]
+            rules[rid] = kb.get_rule(rid)
+            detail = rules[rid]["conditions"][0] + "仅凭配料表无法确定厂商的具体用途和添加量。"
         if any(e.polarity == "may_contain" for e in group):
             detail += "可能含有声明不能确认实际含有。"
         excerpt = row.text if len(row.text) <= 150 else row.text[:150] + "…（完整原文见字段）"

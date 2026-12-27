@@ -194,11 +194,11 @@ def test_invalid_envelope_stops_entire_batch(monkeypatch, bad):
 def test_task_scope_and_second_round_id():
     model = Synthetic(batch(call(COMPARE, dict(product_a_id="B", product_b_id="A", profile_id=None)),
                             call(SCREEN, dict(product_id="A", profile_id="outside"), "two")))
-    data = send(payload(task="follow_up", question="钠多少？", labels=[food(), food("B")]), model)
+    data = send(payload(task="follow_up", question="钠多少，配料有哪些？", labels=[food(), food("B")]), model)
     assert data["comparison"] is None
     assert [e["name"] for e in data["trace"] if e["status"] == "error"] == [COMPARE, SCREEN]
     model = Synthetic(batch(call()), batch(call()))
-    result = send(payload(task="follow_up", question="钠多少？"), model)
+    result = send(payload(task="follow_up", question="钠多少，配料有哪些？"), model)
     assert [bool(t) for _, t, _ in model.sent] == [True, True, False]
     assert any(e["name"] == "invalid_tool_call" for e in result["trace"])
     assert sum(m["role"] == "tool" for m in model.sent[-1][0]) == 1
@@ -230,7 +230,7 @@ def test_never_publish_unverified_text():
 def test_limits_and_reuse():
     calls = [call(identifier=f"x{i}") for i in range(17)]
     send(payload(), Synthetic(batch(*calls)), 502)
-    follow = payload(task="follow_up", question="钠多少？")
+    follow = payload(task="follow_up", question="钠多少，配料有哪些？")
     model = Synthetic(batch(*calls[:15]), batch(calls[15]))
     data = send(follow, model)
     assert len(model.sent) == 3 and model.sent[-1][1] is None
@@ -253,7 +253,7 @@ def test_rejected_follow_up_batch_is_not_replayed():
     invalid = ModelReply("DO_NOT_USE", tool_calls=(
         call(identifier="unused"), call("synthetic_unknown", identifier="bad")))
     model = Synthetic(batch(call()), invalid, ModelReply(DRAFT))
-    result = send(payload(task="follow_up", question="钠多少？"), model)
+    result = send(payload(task="follow_up", question="钠多少，配料有哪些？"), model)
     assert [bool(t) for _, t, _ in model.sent] == [True, True, False]
     assert model.sent[1][0] == model.sent[2][0]
     assert "DO_NOT_USE" not in str(result) and "synthetic_unknown" not in str(result)
@@ -317,7 +317,8 @@ def test_synthetic_e109_generator_boundary(failure):
                 assert tool["tool_call_id"] == "call_1" and len(json.loads(tool["content"])) == 3
                 assert [r["name"] for r in context["program_results"]] == [NUTRITION, SCREEN]
             else:
-                assert context["errors"] == ["invalid_tool_call"]
+                assert context["errors"] == ["invalid_tool_call"] and "allowed" not in context
+                context = json.loads(body["messages"][4]["content"])
             if failure == "illegal_twice" or (failure == "illegal_once" and len(requests) == 2):
                 wire = sse(dict(tool_calls=[dict(index=0, **call("synthetic_unknown"))]), finish="tool_calls")
             else:
@@ -533,7 +534,7 @@ def test_native_split_parallel_and_second_round():
         await asyncio.sleep(.05)
         return httpx2.Response(200, content=next(responses))
 
-    data = send(payload(task="follow_up", question="钠多少？"), sdk(handler))
+    data = send(payload(task="follow_up", question="钠多少，配料有哪些？"), sdk(handler))
     assert len(requests) == 3
     assert all(r["model"] == "synthetic_text" and r["stream"] and not r["enable_thinking"] for r in requests)
     tools = {t["function"]["name"]: t["function"]["parameters"] for t in requests[0]["tools"]}

@@ -251,6 +251,7 @@ def test_independent_live_entries(case, monkeypatch, tmp_path):
         monkeypatch.setattr(probe, "ORIGINAL_SHA256", sha256(photo).hexdigest())
         monkeypatch.setattr(probe, "CROP_SHA256", "bad" if case == "mismatch" else sha256(png).hexdigest())
     if retest:
+        monkeypatch.setattr(probe, "E109_KNOWLEDGE", "v1.4")
         from test_tools import product, field, decl
         source = tmp_path / "probe_outputs" / "e1-09"
         source.mkdir(parents=True)
@@ -303,7 +304,7 @@ def test_independent_live_entries(case, monkeypatch, tmp_path):
         assert requests[0]["tool_choice"] == "auto" and evidence["native_count"] == 1
         assert evidence["results_matched"] and evidence["verifier_ok"] and evidence["analysis_result_valid"]
         if retest:
-            assert evidence["run"] == "synthetic" and evidence["knowledge_version"] == "v1.1"
+            assert evidence["run"] == "synthetic" and evidence["knowledge_version"] == "v1.4"
             assert evidence["attempts"][1]["response_format"] == "json_object"
             assert not evidence["attempts"][1]["registered"]
             assert evidence["tool_call_ids"] == {"c1": "call_1"}

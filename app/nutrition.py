@@ -34,6 +34,29 @@ def number(value):
     return result
 
 
+def display_number(value, unit, limits=(), *, minimum=0):
+    """Display only. Retain the side of every applicable decision boundary."""
+    v = exact(value) if not isinstance(value, Fraction) else value
+    digits = max(minimum, 1 if unit == "g" else 0)
+    for places in range(digits, 13):
+        rounded = round(v, places)
+        if (v and not rounded) or any((v - t) * (rounded - t) <= 0 and v != t for t in limits):
+            continue
+        scaled = abs(int(rounded * 10**places))
+        integral, tail = divmod(scaled, 10**places)
+        text = str(integral) + (("." + str(tail).zfill(places)).rstrip("0").rstrip(".") if places else "")
+        return ("约" if rounded != v else "") + ("-" if rounded < 0 else "") + text
+    return str(float(v))
+
+
+def display_value(value, unit, basis, nutrient, kb, minimum=0):
+    limits = [exact(limit["value"]) for rid in kb.rule_ids
+              if (rule := kb.get_rule(rid))["kind"] == "threshold"
+              and rule["nutrient"] == nutrient for limit in rule["limits"]
+              if limit["basis"] == basis]
+    return display_number(value, unit, limits, minimum=minimum)
+
+
 def outside_scope(label):
     evidence = [label.name or ""]
     evidence.extend(f.observation.text for f in label.fields if f.observation.section != "ingredients")
@@ -187,7 +210,8 @@ def nutrition_values(label, kb):
         if row.reason:
             note = row.reason + "。"
         else:
-            note = BASIS[row.basis] + "。"
+            shown = display_value(row.value, row.unit, row.basis, row.nutrient, kb)
+            note = f"{BASIS[row.basis]}为{shown} {row.unit}。"
             if row.converted:
                 note += "按标示份量换算。"
             if row.basis == "per_serving":
@@ -245,3 +269,75 @@ def differences(a, b, kb, focuses):
             yield Difference(nutrient=nutrient, field_a_id=aa[0].field.field_id if aa else None,
                              field_b_id=bb[0].field.field_id if bb else None, basis="unknown", unit=None,
                              value_a=None, value_b=None, delta_b_minus_a=None, status="unavailable", note=reason)
+
+
+# Per-request derived readings. No new HTTP field or provider-side arithmetic.
+MACROS = ("carbohydrate", "fat", "protein")
+SPECIAL = re.compile("糖醇|赤藓糖|木糖醇|麦芽糖醇|山梨醇|甘露醇|异麦芽酮糖醇|乳糖醇|乙醇|酒精|有机酸|柠檬酸|乳酸(?!菌)|膳食纤维|菊粉|低聚糖|抗性糊精|阿洛酮糖|polyol|alcohol|fiber|fibre|erythritol", re.I)
+
+
+@dataclass(frozen=True)
+class EnergySplit:
+    basis: str
+    fields: tuple
+    parts: dict
+    main: str | None
+
+    def percent(self, key):
+        return round(self.parts[key] * 100 / sum(self.parts.values()))
+
+
+def energy_split(label, values, kb):
+    """Only reconcile complete, unambiguous macro profiles with declared energy."""
+    if outside_scope(label) or any(SPECIAL.search(f.observation.text) or
+            f.observation.nutrient in {"fiber", "other"} for f in label.fields):
+        return None
+    available = {v.field_id for v in values if v.value_status == "available"}
+    rows = sorted(normalized_rows(label, kb), key=lambda r: r.converted)
+    factors = kb.get_rule("LG_ENERGY_SPLIT")["factors"]
+    for basis in ("per_100g", "per_100ml"):
+        chosen = {}
+        for r in rows:
+            if r.basis == basis and not r.reason and r.field.field_id in available:
+                chosen.setdefault(r.nutrient, r)
+        if not all(k in chosen for k in (*MACROS, "energy")):
+            continue
+        for child, parent in (("sugar","carbohydrate"), ("saturated_fat","fat")):
+            if child in chosen and chosen[child].value > chosen[parent].value:
+                return None
+        energy = chosen["energy"]
+        parts = {k: chosen[k].value * factors[k] for k in MACROS}
+        errors = {k: chosen[k].tolerance * factors[k] for k in MACROS}
+        total = sum(parts.values())
+        if not energy.value or not total or abs(total-energy.value) > sum(errors.values()) + energy.tolerance:
+            return None
+        largest = max(parts, key=parts.get)
+        if any(parts[largest]-errors[largest] <= parts[k]+errors[k] for k in MACROS if k != largest):
+            largest = None
+        return EnergySplit(basis, tuple(chosen[k].field.field_id for k in ("energy", *MACROS)), parts, largest)
+    return None
+
+
+def normalized_amount(value, observation):
+    """Reconstruct the verified conversion without round-tripping its JSON float."""
+    amount = exact(observation.amount)
+    if value.unit != observation.unit:
+        amount *= 1000 if value.unit=="mg" else Fraction(1,1000)
+    if value.basis != observation.basis:
+        amount *= 100 / exact(observation.serving_amount)
+    return amount
+
+
+def consumed(question, value, observation):
+    """A single unambiguous amount in the current question, never net weight."""
+    q = normalize("NFKC", question or "")
+    if re.search(r"没有吃|没吃|不吃|不喝|没喝|净含量|包装|一袋|一包|建议|应该|每天|每餐|最多|至少|[~至到–—-]|不超过", q):
+        return None
+    hits = re.findall(r"(?:吃|喝|食用|摄入)(?:了|掉|下|完|约|大约|了约)?\s*(\d{1,6}(?:\.\d{1,3})?)\s*(毫升|克|ml|g)(?![a-zA-Z])", q, re.I)
+    if len(hits) != 1 or len(re.findall(r"\d+(?:\.\d+)?", q)) != 1:
+        return None
+    amount, unit = hits[0]
+    unit = "g" if unit.lower() in {"g","克"} else "mL"
+    if not exact(amount) or value.basis != ("per_100g" if unit=="g" else "per_100ml"):
+        return None
+    return amount, unit, normalized_amount(value, observation) * exact(amount) / 100

@@ -57,7 +57,8 @@ def test_r20_repeated_failure_is_bounded_and_sanitized(bad, reason):
     data = send(payload(), model)
     assert len(model.sent) == 3 and model.sent[-1][1] is None
     correction = json.loads(model.sent[-1][0][-1]["content"])
-    assert correction["errors"] == [reason] and claim() in correction["allowed"]["claims"]
+    assert correction["errors"] == [reason] and "allowed" not in correction
+    assert claim() in json.loads(model.sent[1][0][-1]["content"])["allowed"]["claims"]
     assert data["claims"] == [] and data["status"] == "partial"
     assert data["product_reports"][0]["nutrition_values"][0]["value"] == 20
     assert trace(data, "verify") == [("verify", "error"), ("reverify", "error")]
@@ -101,7 +102,8 @@ def test_state_and_member_cannot_be_swapped():
         async def text(self, messages, tools, timeout):
             if tools:
                 return draft()
-            allowed = json.loads(messages[-1]["content"])["allowed"]
+            allowed = next(json.loads(m["content"])["allowed"] for m in reversed(messages)
+                           if m["role"]=="user" and "allowed" in json.loads(m["content"]))
             a, b = allowed["claims"][:2]
             assert "检出冲突" in a["text"] and "暂未检出" in b["text"]
             return draft(a, b, dict(a, text=b["text"]), dict(a, text=a["text"].replace("检出冲突", "潜在风险")))
@@ -125,7 +127,7 @@ def test_fourth_request_native_correction_only():
         requests.append(json.loads(request.content))
         return httpx2.Response(200, content=next(responses))
 
-    result = send(payload(task="follow_up", question="钠多少？"), sdk(handler))
+    result = send(payload(task="follow_up", question="钠多少，配料有哪些？"), sdk(handler))
     assert len(requests) == 4 and result["claims"] == [claim()]
     assert all("tools" not in r for r in requests[2:])
     assert json.loads(requests[-1]["messages"][-1]["content"])["errors"] == ["invalid_draft"]
@@ -185,7 +187,7 @@ def test_unknown_or_injected_text_never_enters_generation_options():
     label = product(field("完全安全"), decl(), num("sodium", 20, "mg"))
     model = Synthetic(draft(), draft(claim("商品 A 的配料表列有完全安全。", fields=["f0"], rules=[])), draft())
     data = send(payload(labels=[label]), model)
-    assert "完全安全" not in str(json.loads(model.sent[-1][0][-1]["content"])["allowed"])
+    assert "完全安全" not in str(json.loads(model.sent[1][0][-1]["content"])["allowed"])
     assert data["status"] == "partial" and not data["claims"]
 
 
@@ -203,7 +205,7 @@ def test_r24_same_name_distinct_sources_and_basis():
 
 def test_compare_template_and_failed_difference_coverage(monkeypatch):
     body = payload(task="compare", labels=[food(), food("B", 55)])
-    difference = dict(text="钠按每100 g比较，后者减前者为 35 mg。", evidence=[
+    difference = dict(text="按每100 g比较钠，A 为20 mg，B 为55 mg。B 更高（B − A 为35 mg）。", evidence=[
         dict(product_id=pid, field_ids=["f2"], rule_ids=["LG_NORMALIZE", "LG_COMPARE"]) for pid in "AB"])
     false_delta = dict(difference, text=difference["text"].replace("35", "-35"))
     data = send(body, Synthetic(draft(), draft(false_delta), draft(difference)))

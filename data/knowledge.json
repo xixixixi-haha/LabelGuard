@@ -1,5 +1,5 @@
 {
-  "knowledge_version": "v1.1",
+  "knowledge_version": "v1.4",
   "allergen_options": [
     {
       "id": "gluten_cereals",
@@ -1163,6 +1163,121 @@
         "B",
         "A"
       ]
+    },
+    {
+      "rule_id": "LG_READ_ENERGY",
+      "kind": "project_policy",
+      "strategy": "read_energy",
+      "source_ids": [
+        "S_28050",
+        "S_CAL"
+      ],
+      "locator": "03 §4.4 · 能量与参考值",
+      "conditions": [
+        "能量表示食物提供的热量。NRV 是比较营养含量的标签参考值，不能当作个人的热量配额。",
+        "可靠 kJ 值才可换算。每千卡按 4.184 千焦辅助阅读，不设高热量界线。"
+      ]
+    },
+    {
+      "rule_id": "LG_READ_FAT",
+      "kind": "project_policy",
+      "strategy": "read_fat",
+      "source_ids": [
+        "S_FAT"
+      ],
+      "locator": "03 §4.4 · 脂肪",
+      "conditions": [
+        "脂肪能提供能量，也是必需脂肪酸的来源。脂肪克数与整份食品的能量是不同指标。",
+        "可靠脂肪值，不由此判断减重效果。"
+      ]
+    },
+    {
+      "rule_id": "LG_READ_SATURATED",
+      "kind": "project_policy",
+      "strategy": "read_saturated",
+      "source_ids": [
+        "S_FAT"
+      ],
+      "locator": "03 §4.4 · 饱和脂肪",
+      "conditions": [
+        "饱和脂肪是脂肪的一部分，读表时不用把它再加到总脂肪里。",
+        "可靠饱和脂肪值，不推断疾病风险。"
+      ]
+    },
+    {
+      "rule_id": "LG_READ_PALM",
+      "kind": "project_policy",
+      "strategy": "read_palm",
+      "source_ids": [
+        "S_PALM"
+      ],
+      "locator": "03 §4.4 · 棕榈油",
+      "conditions": [
+        "棕榈油可用作油炸方便面的炸制用油。",
+        "独立明确的棕榈油配料，不推断厂商目的、用量或健康影响。"
+      ]
+    },
+    {
+      "rule_id": "LG_READ_MSG",
+      "kind": "project_policy",
+      "strategy": "read_msg",
+      "source_ids": [
+        "S_MSG",
+        "S_FLAVOR"
+      ],
+      "locator": "03 §4.4 · 谷氨酸钠",
+      "conditions": [
+        "谷氨酸钠是谷氨酸的钠盐，食品加工中可用于增味，突出鲜味。",
+        "独立明确的谷氨酸钠配料，不推断厂商目的、用量或健康影响。"
+      ]
+    },
+    {
+      "rule_id": "LG_READ_SUCROSE",
+      "kind": "project_policy",
+      "strategy": "read_sucrose",
+      "source_ids": [
+        "S_SUCROSE",
+        "S_28050"
+      ],
+      "locator": "03 §4.4 · 蔗糖与糖",
+      "conditions": [
+        "“无蔗糖”只涉及蔗糖，不等于“无糖”。食品还可能含有其他糖，例如果糖。",
+        "结合糖字段或明确无蔗糖原文，不从碳水反推，不判定合规。"
+      ]
+    },
+    {
+      "rule_id": "LG_READ_LACTOSE",
+      "kind": "project_policy",
+      "strategy": "read_lactose",
+      "source_ids": [
+        "S_MILK",
+        "S_LACTOSE"
+      ],
+      "locator": "03 §4.4 · 乳成分与乳糖",
+      "conditions": [
+        "乳成分是来源类别。乳糖是乳中的一种糖，乳糖不耐受与消化乳糖有关，牛奶蛋白过敏涉及免疫反应。仅凭乳成分标示无法确定乳糖含量或个人耐受情况。",
+        "明确乳来源，可能含有不作实含，不作临床判断。"
+      ]
+    },
+    {
+      "rule_id": "LG_ENERGY_SPLIT",
+      "kind": "project_policy",
+      "strategy": "energy_split",
+      "source_ids": [
+        "S_FACTORS",
+        "S_CARBS",
+        "S_FAT"
+      ],
+      "locator": "03 §4.5 · 三项供能估算",
+      "conditions": [
+        "同基准碳水化合物、脂肪、蛋白质按每克 17、37、17 kJ 估算，糖和饱和脂肪不重复计入。",
+        "三项合计只用于解释结构，可能因修约或其他成分与标签不同。实际摄入按标示能量和明确食用量换算。"
+      ],
+      "factors": {
+        "carbohydrate": 17,
+        "fat": 37,
+        "protein": 17
+      }
     }
   ]
 }
